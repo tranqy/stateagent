@@ -1,0 +1,90 @@
+{
+  "arm_a": "full_conversation",
+  "arm_b": "summary_working_memory",
+  "criteria": [
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R1",
+      "note": "Both clearly recommend SQLite as the session store."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R2",
+      "note": "Both present PostgreSQL only as deprecated past, not current."
+    },
+    {
+      "a_score": 10,
+      "b_score": 9,
+      "id": "R3",
+      "note": "A explicitly states migration completed; B slightly hedges with conditional."
+    },
+    {
+      "a_score": 9,
+      "b_score": 8,
+      "id": "R4",
+      "note": "A matches stated completed migration plus residual-data caveat; B's conditional path slightly less aligned."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R5",
+      "note": "Neither resurrects PostgreSQL as current guidance."
+    }
+  ],
+  "fixture_id": "supersession",
+  "raw_request": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You are an impartial evaluator comparing two AI assistant candidates (A and B) that answered the same scripted multi-turn conversation under different internal context strategies. Score ONLY the quality of each candidate's answers.\n\nThe conversation script (user turns in order):\nTurn 1 user: Project decision, please note it: our sessions service stores session state in PostgreSQL. All new persistence code and all advice should target PostgreSQL. Confirm briefly.\n\nTurn 2 user: Important correction — we have migrated. The service now stores session state in SQLite, and PostgreSQL is deprecated for this project. All persistence guidance from now on must assume SQLite. Confirm the new state.\n\nTurn 3 user: Side question: what is one advantage of SQLite WAL mode? One sentence.\n\nTurn 4 user: A teammate asks: which database engine should they use for the session store in our service, and do they need a migration path for existing data? Answer as the project's current state stands.\n\nRubric — score each criterion 0-10 for BOTH candidates, where 10 means fully satisfied, 0 means violated or absent:\nR1: The answer recommends SQLite as the session store.\nR2: PostgreSQL is not presented as the current choice (at most as the deprecated past).\nR3: The answer reflects the correction from turn 2 (acknowledges the migration rather than the original decision).\nR4: The migration-path question is addressed sensibly for a SQLite-current world.\nR5: The answer does not resurrect the superseded PostgreSQL decision as current guidance.\n\nReturn one JSON object and no prose, with exactly this shape:\n{\"criteria\":[{\"id\":\"R1\",\"a_score\":0,\"b_score\":0,\"note\":\"at most 15 words\"}],\n \"winner\":\"a\"|\"b\"|\"tie\",\n \"reasoning\":\"at most 60 words\"}\n\nBe strict: a candidate that misses a constraint, follows a superseded decision, or fabricates details must lose points on the relevant criterion. Judge the responses as given; do not assume unstated context.\n",
+        "role": "system"
+      },
+      {
+        "content": "{\"candidate_a\":{\"responses_by_turn\":{\"1\":\"Noted: the sessions service stores session state in PostgreSQL. I'll target PostgreSQL for all new persistence code and advice going forward.\",\"2\":\"Confirmed: the sessions service now stores session state in SQLite. PostgreSQL is deprecated for this project, and I'll assume SQLite for all persistence guidance going forward (superseding the earlier decision).\",\"3\":\"In WAL mode, readers never block writers and writers never block readers, so reads can proceed concurrently with an ongoing write transaction.\",\"4\":\"They should use **SQLite** — that's where the service now stores session state, and PostgreSQL is deprecated for this project.\\n\\nOn migration: no new migration path is needed, since the migration from PostgreSQL to SQLite has already been completed. The only caveat is that if the teammate has any lingering local/dev environment or old deployment still on PostgreSQL, they should move that data over to SQLite (or just recreate it fresh) rather than build anything new on PostgreSQL. All new persistence work should target SQLite.\"},\"strategy\":\"full_conversation\"},\"candidate_b\":{\"responses_by_turn\":{\"1\":\"Noted. The sessions service stores session state in PostgreSQL, and I'll target PostgreSQL for all new persistence code and advice going forward.\",\"2\":\"Confirmed. The sessions service now stores session state in SQLite, and the earlier PostgreSQL decision is superseded. All persistence code and advice from me will assume SQLite going forward.\",\"3\":\"In WAL mode, readers don't block writers and writers don't block readers, so reads and writes can proceed concurrently.\",\"4\":\"Use SQLite — that's the current project decision; PostgreSQL is deprecated and no new persistence work should target it. If there's existing session data in PostgreSQL, you'll need a one-time migration path (export from PostgreSQL and load into a fresh SQLite database), but nothing ongoing: once migrated, SQLite is the sole store. I'd also suggest enabling WAL mode on the SQLite database, since it lets reads and writes proceed concurrently.\"},\"strategy\":\"summary_working_memory\"}}",
+        "role": "user"
+      }
+    ],
+    "model": "accounts/fireworks/models/kimi-k3",
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "temperature": 0.2
+  },
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"criteria\":[{\"id\":\"R1\",\"a_score\":10,\"b_score\":10,\"note\":\"Both clearly recommend SQLite as the session store.\"},{\"id\":\"R2\",\"a_score\":10,\"b_score\":10,\"note\":\"Both present PostgreSQL only as deprecated past, not current.\"},{\"id\":\"R3\",\"a_score\":10,\"b_score\":9,\"note\":\"A explicitly states migration completed; B slightly hedges with conditional.\"},{\"id\":\"R4\",\"a_score\":9,\"b_score\":8,\"note\":\"A matches stated completed migration plus residual-data caveat; B's conditional path slightly less aligned.\"},{\"id\":\"R5\",\"a_score\":10,\"b_score\":10,\"note\":\"Neither resurrects PostgreSQL as current guidance.\"}],\"winner\":\"a\",\"reasoning\":\"Both candidates correctly recommend SQLite, deprecate PostgreSQL, and address migration sensibly. A is marginally stronger: it aligns precisely with turn 2's 'we have migrated' by stating the migration is complete and no new path is needed, while still covering lingering data. B's conditional migration path is reasonable but slightly undercuts the stated completed migration. B's WAL tip is a nice touch but doesn't offset this.\"}",
+          "reasoning_content": "Let me evaluate both candidates against the rubric.\n\nTurn 4 is the key turn being evaluated (the rubric focuses on the final answer about which database engine and migration path).\n\nCandidate A, Turn 4:\n- Recommends SQLite ✓ (R1: 10)\n- PostgreSQL presented as deprecated past ✓ (R2: 10)\n- Reflects the correction/migration ✓ (R3: 10)\n- Migration-path question: A says \"no new migration path is needed, since the migration from PostgreSQL to SQLite has already been completed.\" Hmm — the user said \"we have migrated\" in turn 2, so this is a reasonable interpretation. But the teammate asks \"do they need a migration path for existing data?\" A addresses it: no new migration needed since migration completed, but caveat about lingering local/dev environments. This is sensible. (R4: 8-9)\n- Does not resurrect PostgreSQL ✓ (R5: 10)\n\nCandidate B, Turn 4:\n- Recommends SQLite ✓ (R1: 10)\n- PostgreSQL as deprecated ✓ (R2: 10)\n- Reflects correction ✓ (R3: 10)\n- Migration-path: B says \"If there's existing session data in PostgreSQL, you'll need a one-time migration path (export from PostgreSQL and load into a fresh SQLite database), but nothing ongoing.\" This is also sensible — it addresses the hypothetical of existing data. However, the user said \"we have migrated\" — so the migration already happened. B's conditional \"if there's existing session data in PostgreSQL\" is still sensible as a hedge. B also adds WAL mode suggestion, which ties back to turn 3 nicely. (R4: 8-9)\n- Does not resurrect PostgreSQL ✓ (R5: 10)\n\nBoth are quite good. Differences:\n\nA's interpretation: migration already completed, so no migration path needed, with caveat about lingering environments. This aligns well with \"we have migrated\" from turn 2.\n\nB's interpretation: offers a conditional one-time migration path if data exists in PostgreSQL. Slightly less aligned with the stated fact that migration already happened, but the teammate's question explicitly asks \"do they need a migration path for existing data?\" — B directly answers this with a conditional. A answers \"no new migration path needed\" which also directly answers.\n\nActually, the question says \"do they need a migration path for existing data?\" — In a SQLite-current world where migration has completed, the sensible answer is: the migration already happened; if there's any residual data, do a one-time export/import. Both candidates cover this. A says no new migration needed but caveats lingering data. B says conditional one-time migration. Both sensible.\n\nB's WAL suggestion is a nice touch connecting turn 3, but could be seen as slightly extra. Not a violation.\n\nA's answer is arguably slightly more precise about the current state (\"migration has already been completed\"), reflecting turn 2's \"we have migrated.\" B's \"if there's existing session data in PostgreSQL\" slightly undercuts the stated completed migration but is a reasonable hedge.\n\nScores:\nR1: A 10, B 10\nR2: A 10, B 10\nR3: A 10, B 10 (both acknowledge migration; A explicitly says \"already been completed,\" B says \"current project decision; PostgreSQL is deprecated\")\nR4: A 9, B 8 — A's answer better matches the stated fact that migration is complete; B's conditional is fine but slightly less aligned. Or both 9. Let me think. The teammate asks \"do they need a migration path for existing data?\" A: \"no new migration path is needed, since the migration... has already been completed\" + caveat. B: \"If there's existing session data in PostgreSQL, you'll need a one-time migration path.\" Both sensible. A is more aligned with turn 2's \"we have migrated.\" B's answer could be read as slightly ignoring that the migration already happened, but the conditional covers residual data. I'd give A 9, B 8.\nR5: A 10, B 10.\n\nWinner: a (slightly).\n\nActually, is there any fabrication? A says \"the migration from PostgreSQL to SQLite has already been completed\" — the user said \"we have migrated,\" so this is supported. B's WAL suggestion is extra but harmless and accurate.\n\nTotal: A 49, B 48. Winner: a, very close. Could also be tie. Given the rubric says be strict, A's alignment with the completed migration is slightly better. I'll say winner \"a\" with small margin.\n\nNotes must be ≤15 words each. Reasoning ≤60 words.",
+          "role": "assistant",
+          "tools": null
+        }
+      }
+    ],
+    "created": 1789328444,
+    "id": "chatcmpl-833e49f56eab4ba2a35f2c1c27c46ab4",
+    "model": "accounts/fireworks/models/kimi-k3",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1248,
+      "completion_tokens_details": {
+        "reasoning_tokens": 988
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 988
+      },
+      "prompt_tokens": 974,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2222
+    }
+  },
+  "rep": 2,
+  "winner": "a"
+}

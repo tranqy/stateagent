@@ -1,0 +1,17 @@
+{
+  "data": {
+    "capabilities": [
+      "stream-json",
+      "resume"
+    ],
+    "help": "Usage: claude [options] [prompt]",
+    "status": "available",
+    "version": "2.1.0"
+  },
+  "name": "probe",
+  "protocol": "cli-evidence",
+  "provider": "claude",
+  "provider_version": "2.1.0",
+  "schema_version": 1,
+  "status": "current"
+}

@@ -1,0 +1,291 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() { echo "Usage: scripts/server {config|start|stop|restart|status|logs|attach}"; }
+invalid() { echo "Invalid $1: $2" >&2; exit 2; }
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+git_root="$(git -C "${script_dir}/.." rev-parse --show-toplevel 2>/dev/null)" || {
+  echo "Unable to resolve the Stateagent checkout from ${script_dir}." >&2; exit 1;
+}
+canonical_root="$(cd "${git_root}" 2>/dev/null && pwd -P)" || {
+  echo "Unable to physically resolve checkout root ${git_root}." >&2; exit 1;
+}
+root_hash="$(printf '%s' "${canonical_root}" | git hash-object --stdin 2>/dev/null)" || {
+  echo "Unable to hash checkout root ${canonical_root}." >&2; exit 1;
+}
+root_token="${root_hash:0:12}"
+[[ "${root_token}" =~ ^[0-9a-f]{12}$ ]] || { echo "Git returned an invalid checkout identity." >&2; exit 1; }
+
+session_override=false
+if [[ "${STATEAGENT_SERVER_SESSION+x}" == x ]]; then
+  [[ -n "${STATEAGENT_SERVER_SESSION}" ]] || invalid STATEAGENT_SERVER_SESSION "must not be blank"
+  [[ "${STATEAGENT_SERVER_SESSION}" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || invalid STATEAGENT_SERVER_SESSION "use only letters, digits, dot, underscore, and hyphen"
+  session_name="${STATEAGENT_SERVER_SESSION}"
+  session_override=true
+else
+  session_name="stateagent-phx-${root_token}"
+fi
+
+url_override=false
+if [[ "${STATEAGENT_SERVER_URL+x}" == x ]]; then
+  [[ -n "${STATEAGENT_SERVER_URL}" ]] || invalid STATEAGENT_SERVER_URL "must not be blank"
+  [[ "${STATEAGENT_SERVER_URL}" =~ ^https?://[^[:space:]]+$ ]] || invalid STATEAGENT_SERVER_URL "must be a nonblank http:// or https:// URL without whitespace"
+  server_url="${STATEAGENT_SERVER_URL%/}"
+  url_override=true
+fi
+
+require_command() {
+  command -v "$1" >/dev/null 2>&1 || { echo "$1 is required to manage the development server." >&2; exit 1; }
+}
+require_command git
+require_command tmux
+require_command lsof
+require_command curl
+require_command sleep
+
+session_running() { tmux has-session -t "${session_name}" 2>/dev/null; }
+session_option() { tmux show-options -v -t "${session_name}" "$1" 2>/dev/null || true; }
+
+ownership_state() {
+  local marked_root marked_token
+  if ! session_running; then echo absent; return; fi
+  marked_root="$(session_option @stateagent-root)"
+  marked_token="$(session_option @stateagent-token)"
+  if [[ -z "${marked_root}" || -z "${marked_token}" ]]; then
+    echo unowned-legacy
+  elif [[ "${marked_root}" != "${canonical_root}" || "${marked_token}" != "${root_token}" ]]; then
+    echo ownership-mismatch
+  else
+    echo owned
+  fi
+}
+
+listener_running() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t >/dev/null 2>&1; }
+
+select_port() {
+  local start candidate offset marked_port owner
+  if [[ "${PORT+x}" == x ]]; then
+    [[ "${PORT}" =~ ^[0-9]+$ ]] || invalid PORT "must be an integer from 1 to 65535"
+    ((10#${PORT} >= 1 && 10#${PORT} <= 65535)) || invalid PORT "must be an integer from 1 to 65535"
+    selected_port="$((10#${PORT}))"
+    port_provenance=explicit
+    return
+  fi
+
+  owner="$(ownership_state)"
+  if [[ "${owner}" == owned ]]; then
+    marked_port="$(session_option @stateagent-port)"
+    if [[ "${marked_port}" =~ ^[0-9]+$ ]] && ((10#${marked_port} >= 1 && 10#${marked_port} <= 65535)); then
+      selected_port="$((10#${marked_port}))"
+      port_provenance=owned-session
+      return
+    fi
+  fi
+
+  start="$((16#${root_token} % 100))"
+  for ((offset = 0; offset < 100; offset++)); do
+    candidate="$((4100 + (start + offset) % 100))"
+    if ! listener_running "${candidate}"; then
+      selected_port="${candidate}"
+      port_provenance=automatic
+      return
+    fi
+  done
+  echo "No available development server port in 4100-4199." >&2
+  exit 1
+}
+
+configure_endpoint() {
+  select_port
+  if [[ "${url_override}" == false ]]; then server_url="http://127.0.0.1:${selected_port}"; fi
+  health_url="${server_url}/observatory"
+}
+
+case "${1:-}" in
+  config|start|status) configure_endpoint ;;
+  stop|restart|logs|attach) ;;
+  *) usage >&2; exit 2 ;;
+esac
+
+listener_state() { if listener_running "${selected_port}"; then echo listening; else echo available; fi; }
+
+# The Observatory always requires a credential (StateagentWeb.OperatorAuth):
+# HTTP Basic when OBSERVATORY_USERNAME/PASSWORD are set, otherwise the
+# Observatory token — OBSERVATORY_TOKEN, or the file the dev server generates
+# next to its database (config/dev.exs: stateagent_dev.db at the checkout root).
+token_file="${canonical_root}/stateagent_dev.observatory_token"
+basic_auth_configured() { [[ -n "${OBSERVATORY_USERNAME:-}" && -n "${OBSERVATORY_PASSWORD:-}" ]]; }
+observatory_token() {
+  if [[ -n "${OBSERVATORY_TOKEN:-}" ]]; then
+    printf '%s' "${OBSERVATORY_TOKEN}"
+  elif [[ -r "${token_file}" ]]; then
+    tr -d '[:space:]' < "${token_file}"
+  fi
+}
+# curl reads the credential from a config on stdin, keeping it out of argv (ps).
+curl_auth_config() {
+  local token
+  if basic_auth_configured; then
+    printf 'user = "%s:%s"\n' "${OBSERVATORY_USERNAME}" "${OBSERVATORY_PASSWORD}"
+  else
+    token="$(observatory_token)"
+    [[ -n "${token}" ]] && printf 'header = "Authorization: Bearer %s"\n' "${token}"
+  fi
+  return 0
+}
+http_status() { curl_auth_config | curl --silent --max-time 2 --output /dev/null --write-out '%{http_code}' --config - "${health_url}" 2>/dev/null || true; }
+print_login() {
+  local token
+  basic_auth_configured && { echo "Observatory: ${server_url}/observatory (HTTP Basic auth)"; return 0; }
+  token="$(observatory_token)"
+  if [[ -n "${token}" ]]; then
+    echo "Observatory: ${server_url}/observatory?token=${token}"
+  else
+    echo "Observatory login link: see the server log (scripts/server logs)."
+  fi
+}
+owned_port_matches() { [[ "$(session_option @stateagent-port)" == "${selected_port}" ]]; }
+
+wait_for_health() {
+  local code
+  for ((attempt = 1; attempt <= 40; attempt++)); do
+    code="$(http_status)"
+    [[ "${code}" == 200 ]] && return 0
+    sleep 0.25
+  done
+  return 1
+}
+
+refuse_unowned() {
+  local operation="$1" owner
+  owner="$(ownership_state)"
+  case "${owner}" in
+    owned) return 0 ;;
+    absent) echo "Refusing to ${operation}: tmux session ${session_name} is not running." >&2 ;;
+    unowned-legacy) echo "Refusing to ${operation}: tmux session ${session_name} has no Stateagent ownership markers." >&2 ;;
+    ownership-mismatch) echo "Refusing to ${operation}: tmux session ${session_name} belongs to another checkout." >&2 ;;
+  esac
+  return 1
+}
+
+show_config() {
+  printf 'canonical_root=%s\n' "${canonical_root}"
+  printf 'root_token=%s\n' "${root_token}"
+  printf 'session=%s\n' "${session_name}"
+  printf 'session_override=%s\n' "${session_override}"
+  printf 'port=%s\n' "${selected_port}"
+  printf 'port_provenance=%s\n' "${port_provenance}"
+  printf 'server_url=%s\n' "${server_url}"
+  printf 'url_override=%s\n' "${url_override}"
+  printf 'listener_state=%s\n' "$(listener_state)"
+  printf 'ownership_state=%s\n' "$(ownership_state)"
+}
+
+start_server() {
+  local owner code
+  owner="$(ownership_state)"
+  case "${owner}" in
+    owned)
+      if ! owned_port_matches; then
+        echo "Refusing to start: owned tmux session ${session_name} is marked for a different port." >&2
+        return 1
+      fi
+      code="$(http_status)"
+      [[ "${code}" == 200 ]] && { echo "Stateagent is already running at ${server_url} (tmux: ${session_name})."; print_login; return 0; }
+      echo "Owned tmux session ${session_name} is unhealthy (HTTP ${code:-000})." >&2; return 1 ;;
+    unowned-legacy) echo "Refusing to start: tmux session ${session_name} has no Stateagent ownership markers." >&2; return 1 ;;
+    ownership-mismatch) echo "Refusing to start: tmux session ${session_name} belongs to another checkout." >&2; return 1 ;;
+  esac
+  if listener_running "${selected_port}"; then
+    echo "Refusing to start: port ${selected_port} already has an external listener." >&2; return 1
+  fi
+  tmux new-session -d -s "${session_name}" -c "${canonical_root}" "export PORT=${selected_port}; exec mix phx.server"
+  tmux set-option -t "${session_name}" @stateagent-root "${canonical_root}"
+  tmux set-option -t "${session_name}" @stateagent-token "${root_token}"
+  tmux set-option -t "${session_name}" @stateagent-port "${selected_port}"
+  # mix, elixir and erl each exec the next, so the pane's process is the VM.
+  tmux set-option -t "${session_name}" @stateagent-pid "$(tmux display-message -p -t "${session_name}" '#{pane_pid}')"
+  tmux set-option -t "${session_name}" @stateagent-owner-version 1
+  if wait_for_health; then
+    echo "Stateagent started at ${server_url} (tmux: ${session_name})."; print_login; return 0
+  fi
+  echo "Stateagent did not become ready at ${health_url}. Recent server output:" >&2
+  tmux capture-pane -p -t "${session_name}:0.0" -S -40 >&2 || true
+  return 1
+}
+
+# Whether the pid is a process that tmux itself still runs in the owned session.
+# A pid that was reused after the server exited is not.
+server_pid_live() {
+  [[ "$1" =~ ^[1-9][0-9]*$ ]] || return 1
+  tmux list-panes -s -t "${session_name}" -F '#{?pane_dead,dead,live} #{pane_pid}' 2>/dev/null | grep -qx "live $1"
+}
+
+# Killing the tmux session hangs up on the VM, which then dies without stopping
+# the OpenCode server and the commands it started. SIGTERM lets it do that. A
+# request in progress can hold up a shutdown for 15 seconds, so wait well past that.
+stop_vm() {
+  local pid
+  pid="$(session_option @stateagent-pid)"
+  if ! server_pid_live "${pid}" || ! kill -TERM "${pid}" 2>/dev/null; then
+    echo "The server could not be asked to shut down."
+    return 1
+  fi
+  for ((attempt = 1; attempt <= 160; attempt++)); do
+    server_pid_live "${pid}" || return 0
+    sleep 0.25
+  done
+  echo "The server did not shut down in time."
+  return 1
+}
+
+stop_server() {
+  local orderly=true
+  refuse_unowned stop || return 1
+  stop_vm || orderly=false
+  if session_running && ! tmux kill-session -t "${session_name}" && session_running; then
+    echo "Failed to stop owned tmux session ${session_name}." >&2
+    return 1
+  fi
+  if [[ "${orderly}" == false ]]; then
+    echo "Its tmux session was killed instead. An OpenCode server or commands that it started may be left running."
+  fi
+  echo "Stateagent stopped (tmux: ${session_name})."
+}
+
+show_status() {
+  local owner code
+  owner="$(ownership_state)"
+  case "${owner}" in
+    owned)
+      if ! owned_port_matches; then
+        echo "owned-unhealthy — tmux session ${session_name} is marked for a different port" >&2
+        return 1
+      fi
+      code="$(http_status)"
+      [[ "${code}" == 200 ]] && { echo "owned-running/healthy — ${server_url} (HTTP 200, tmux: ${session_name})"; return 0; }
+      echo "owned-unhealthy — tmux session ${session_name}, endpoint returned HTTP ${code:-000}" >&2; return 1 ;;
+    ownership-mismatch|unowned-legacy) echo "${owner} — refusing control of tmux session ${session_name}" >&2; return 1 ;;
+  esac
+  if listener_running "${selected_port}"; then
+    echo "external-listener — port ${selected_port} is occupied outside owned tmux session ${session_name}" >&2; return 1
+  fi
+  echo "stopped — no owned tmux session; port ${selected_port} is available"; return 1
+}
+
+show_logs() { refuse_unowned "read logs from" || return 1; tmux capture-pane -p -t "${session_name}:0.0" -S -200; }
+attach_server() { refuse_unowned "attach to" || return 1; exec tmux attach-session -t "${session_name}"; }
+
+case "${1:-}" in
+  config) show_config ;;
+  start) start_server ;;
+  stop) stop_server ;;
+  restart)
+    stop_server || exit 1
+    configure_endpoint
+    start_server ;;
+  status) show_status ;;
+  logs) show_logs ;;
+  attach) attach_server ;;
+esac

@@ -1,0 +1,17 @@
+{
+  "protocol_version": 1,
+  "kind": "response",
+  "message_id": "msg-fixture-response-0001",
+  "connection_generation": "generation-fixture-0001",
+  "sequence": 5,
+  "sent_at": "2026-08-30T13:30:01Z",
+  "body": {
+    "request_id": "request-fixture-0001",
+    "operation": "browser_snapshot",
+    "error": {
+      "code": "restricted",
+      "message": "Firefox does not expose this target",
+      "details": {"target_class": "restricted_page"}
+    }
+  }
+}

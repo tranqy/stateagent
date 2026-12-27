@@ -1,0 +1,12 @@
+{
+  "protocol_version": 1,
+  "kind": "welcome",
+  "message_id": "msg-fixture-welcome-0001",
+  "connection_generation": "generation-fixture-0001",
+  "sequence": 1,
+  "sent_at": "2026-08-30T13:30:00Z",
+  "body": {
+    "accepted_protocol_version": 1,
+    "capability_hash": "82d7bd7757c0ffd1c771190e218041f5ddf301ddfcb949fa40e5965d7f6015e0"
+  }
+}

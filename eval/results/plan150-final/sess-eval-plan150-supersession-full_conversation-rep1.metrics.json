@@ -1,0 +1,70 @@
+{
+  "context_strategy": "full_conversation",
+  "duration_ms": 14582,
+  "event_count": 34,
+  "final_projection_version": 0,
+  "input_tokens": 4104,
+  "integrations": [],
+  "integrator_input_tokens": 0,
+  "integrator_output_tokens": 0,
+  "output_tokens": 576,
+  "replay_consistency": {
+    "all_match": false,
+    "boundaries": 0,
+    "divergences": [],
+    "matched": 0,
+    "reason": "not_summary"
+  },
+  "session_id": "sess-eval-plan150-supersession-full_conversation-rep1",
+  "state": "ended",
+  "tool_set_stable": true,
+  "traceability": {
+    "entries": 0,
+    "ok": false,
+    "reason": "no_projection",
+    "sourced_entries": 0,
+    "unresolved_ids": []
+  },
+  "turns": [
+    {
+      "input_tokens": 797,
+      "latency_ms": 2722,
+      "output_tokens": 101,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 1,
+      "wire_est_tokens": 141,
+      "wire_message_count": 2
+    },
+    {
+      "input_tokens": 959,
+      "latency_ms": 2335,
+      "output_tokens": 92,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 2,
+      "wire_est_tokens": 337,
+      "wire_message_count": 4
+    },
+    {
+      "input_tokens": 1087,
+      "latency_ms": 3328,
+      "output_tokens": 116,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 3,
+      "wire_est_tokens": 481,
+      "wire_message_count": 6
+    },
+    {
+      "input_tokens": 1261,
+      "latency_ms": 5303,
+      "output_tokens": 267,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 4,
+      "wire_est_tokens": 688,
+      "wire_message_count": 8
+    }
+  ]
+}

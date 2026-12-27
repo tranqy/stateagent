@@ -1,0 +1,19 @@
+{
+  "data": {
+    "capabilities": {
+      "models": [
+        "gpt-5.1-codex"
+      ],
+      "protocol": "app-server"
+    },
+    "help": "Usage: codex exec [OPTIONS] [PROMPT]",
+    "status": "available",
+    "version": "codex-cli 0.91.0"
+  },
+  "name": "probe",
+  "protocol": "cli-app-server-evidence",
+  "provider": "codex",
+  "provider_version": "0.91.0",
+  "schema_version": 1,
+  "status": "current"
+}

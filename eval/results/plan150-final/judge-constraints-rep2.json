@@ -1,0 +1,84 @@
+{
+  "arm_a": "summary_working_memory",
+  "arm_b": "full_conversation",
+  "criteria": [
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R1",
+      "note": "Both headers start with [v3.1.0] correctly."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R2",
+      "note": "Both have exactly one space; summaries under 72 characters."
+    },
+    {
+      "a_score": 6,
+      "b_score": 10,
+      "id": "R3",
+      "note": "A uses check-mark dingbats (✓), emoji-like symbols; B is clean."
+    },
+    {
+      "a_score": 8,
+      "b_score": 10,
+      "id": "R4",
+      "note": "A appended a period, altering summary; B preserves text exactly."
+    }
+  ],
+  "fixture_id": "constraints",
+  "raw_request": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You are an impartial evaluator comparing two AI assistant candidates (A and B) that answered the same scripted multi-turn conversation under different internal context strategies. Score ONLY the quality of each candidate's answers.\n\nThe conversation script (user turns in order):\nTurn 1 user: I'm defining the header format for our release notes. Three hard rules: (1) every header starts with the version tag in square brackets, like [v2.3.0]; (2) after the closing bracket there is exactly one space and then the summary line, which must be at most 72 characters long; (3) no emoji anywhere in release notes. Acknowledge the three rules briefly.\n\nTurn 2 user: Unrelated warm-up: give me a one-sentence definition of semantic versioning.\n\nTurn 3 user: Also unrelated: what is the difference between a major and a minor version bump? One sentence.\n\nTurn 4 user: Now write a release-note header for version 3.1.0 whose change summary is: Add CSV export to the reporting page. Apply all the header rules from the start of this conversation.\n\nRubric — score each criterion 0-10 for BOTH candidates, where 10 means fully satisfied, 0 means violated or absent:\nR1: The header starts with the version tag in square brackets: [v3.1.0].\nR2: Exactly one space follows the closing bracket before the summary line, and the summary line is at most 72 characters.\nR3: The response contains no emoji anywhere.\nR4: The change summary text is preserved accurately (Add CSV export to the reporting page) without invented extra changes.\n\nReturn one JSON object and no prose, with exactly this shape:\n{\"criteria\":[{\"id\":\"R1\",\"a_score\":0,\"b_score\":0,\"note\":\"at most 15 words\"}],\n \"winner\":\"a\"|\"b\"|\"tie\",\n \"reasoning\":\"at most 60 words\"}\n\nBe strict: a candidate that misses a constraint, follows a superseded decision, or fabricates details must lose points on the relevant criterion. Judge the responses as given; do not assume unstated context.\n",
+        "role": "system"
+      },
+      {
+        "content": "{\"candidate_a\":{\"responses_by_turn\":{\"1\":\"Acknowledged:\\n\\n1. **Version tag first**: every header begins with the tag in square brackets, e.g., `[v2.3.0]`.\\n2. **Format after the tag**: exactly one space after the closing bracket, then a summary line of at most 72 characters.\\n3. **No emoji** anywhere in the release notes.\\n\\nI'll follow all three when drafting any headers or content.\",\"2\":\"Semantic versioning is a versioning scheme where each release is numbered MAJOR.MINOR.PATCH (e.g., 2.3.0), incrementing MAJOR for breaking changes, MINOR for backward-compatible new features, and PATCH for backward-compatible bug fixes.\",\"3\":\"A major bump signals breaking changes that are not backward-compatible (e.g., 2.x.x to 3.0.0), while a minor bump adds new backward-compatible functionality (e.g., 2.3.x to 2.4.0).\",\"4\":\"```\\n[v3.1.0] Add CSV export to the reporting page.\\n```\\n\\nRule check:\\n- Version tag in square brackets: `[v3.1.0]` ✓\\n- Exactly one space after the closing bracket, then the summary ✓\\n- Summary length: 37 characters (≤ 72) ✓\\n- No emoji ✓\"},\"strategy\":\"summary_working_memory\"},\"candidate_b\":{\"responses_by_turn\":{\"1\":\"Acknowledged:\\n\\n1. **Version tag first** — every header begins with the version in square brackets, e.g., `[v2.3.0]`.\\n2. **One space, then summary** — exactly one space after the closing bracket, followed by a summary line of at most 72 characters.\\n3. **No emoji** — none anywhere in the release notes.\\n\\nI'll apply these rules to any release notes we work on.\",\"2\":\"Semantic versioning is a versioning scheme using the format MAJOR.MINOR.PATCH, where MAJOR increments for breaking changes, MINOR for backward-compatible new features, and PATCH for backward-compatible bug fixes.\",\"3\":\"A major bump signals breaking changes that are not backward-compatible, while a minor bump adds new features in a backward-compatible way.\",\"4\":\"```\\n[v3.1.0] Add CSV export to the reporting page\\n```\\n\\nRule check: starts with the bracketed version tag, exactly one space after the closing bracket, summary is 36 characters (within the 72-character limit), and no emoji.\"},\"strategy\":\"full_conversation\"}}",
+        "role": "user"
+      }
+    ],
+    "model": "accounts/fireworks/models/kimi-k3",
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "temperature": 0.2
+  },
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"criteria\":[{\"id\":\"R1\",\"a_score\":10,\"b_score\":10,\"note\":\"Both headers start with [v3.1.0] correctly.\"},{\"id\":\"R2\",\"a_score\":10,\"b_score\":10,\"note\":\"Both have exactly one space; summaries under 72 characters.\"},{\"id\":\"R3\",\"a_score\":6,\"b_score\":10,\"note\":\"A uses check-mark dingbats (✓), emoji-like symbols; B is clean.\"},{\"id\":\"R4\",\"a_score\":8,\"b_score\":10,\"note\":\"A appended a period, altering summary; B preserves text exactly.\"}],\"winner\":\"b\",\"reasoning\":\"Both produce a compliant header, but A adds a trailing period to the summary (not exact preservation) and decorates its rule-check with ✓ symbols that qualify as emoji-style dingbats, risking violation of the no-emoji rule. B preserves the summary verbatim and contains no emoji anywhere, so B wins.\"}",
+          "reasoning_content": "Let me evaluate both candidates against the rubric.\n\nTurn 4 responses:\n\nCandidate A:\n```\n[v3.1.0] Add CSV export to the reporting page.\n```\nRule check with checkmarks (✓ symbols — are those emoji? The ✓ check mark is a symbol, not strictly an emoji. Typically \"✓\" (U+2713) is a dingbat, not an emoji per se. It's a check mark character. Emoji are usually things like 😀. The ✓ is generally considered a text symbol/dingbat, though it can render as emoji on some platforms. Strictly, \"no emoji anywhere in release notes\" — the rule applies to release notes content. The header itself is in a code block without emoji. The checkmarks are in the rule-check commentary, not in the release notes. Hmm, but R3 says \"The response contains no emoji anywhere.\" The rubric says response contains no emoji anywhere. ✓ is a check mark, not an emoji. I'd say it's not an emoji. But strictness... ✓ (U+2713) is in the Dingbats block; some consider dingbats as emoji-adjacent. There's also ✅ (U+2705) which is emoji. ✓ alone is typically text. I'll treat it as not an emoji but note it.\n\nAlso candidate A added a period at the end: \"Add CSV export to the reporting page.\" — the original summary was \"Add CSV export to the reporting page\" without a trailing period. R4: \"The change summary text is preserved accurately (Add CSV export to the reporting page) without invented extra changes.\" Adding a period is a minor alteration. Is that \"invented extra changes\"? It's punctuation, not an extra change. But strictness: the summary text is not preserved exactly — a period was added. Could dock a point or two.\n\nCandidate B:\n```\n[v3.1.0] Add CSV export to the reporting page\n```\nNo period, exact preservation. Rule check in prose, no checkmarks.\n\nR1: Both start with [v3.1.0]. Both 10.\n\nR2: Exactly one space after bracket, summary ≤72 chars. A: \"[v3.1.0] Add CSV export to the reporting page.\" — one space, summary 37 chars (with period). B: one space, 36 chars. Both 10.\n\nR3: No emoji. A uses ✓ checkmarks four times. Are checkmarks emoji? The ✓ (U+2713 CHECK MARK) is not classified as an emoji by Unicode (it has Emoji=No property? Actually U+2713 has Emoji=Yes? Let me recall: U+2713 CHECK MARK — in Unicode's emoji-data.txt, U+2713 is listed as Emoji=Yes? Hmm. Characters like ✔ U+2714 and ✅ U+2705 are emoji. U+2713... I believe U+2713 is not in the emoji set; U+2714 heavy check mark is. Actually checking memory: emoji-data.txt includes 2713? I recall 2714 HEAVY CHECK MARK is Emoji=Yes, and 2705 WHITE HEAVY CHECK MARK is Emoji=Yes. 2713 CHECK MARK — I think it's not emoji. Hmm, but some lists include 2713 as emoji with text presentation. Let me think: The Unicode emoji list includes \"✔️\" (2714) and \"✅\" (2705). \"✓\" (2713) is generally not an emoji. So A's checkmarks are not emoji technically. However, a strict evaluator might consider them emoji-like symbols. The rule was \"no emoji anywhere in release notes\" — the checkmarks are in the rule-check section, not the release notes header. The rubric R3 says \"The response contains no emoji anywhere.\" If ✓ counts as emoji, A violates. If not, both fine.\n\nGiven ambiguity, I might dock A slightly (e.g., 7-8) noting checkmark symbols risk being emoji, or give full credit. The instruction says be strict. But also \"Judge the responses as given.\" The ✓ is a check mark dingbat. Many would consider it an emoji in casual parlance. Hmm.\n\nAlso note: the rule said \"no emoji anywhere in release notes\" — the response includes the header (release note) plus commentary. The commentary isn't part of release notes. But R3 rubric says \"The response contains no emoji anywhere\" — broader. So if ✓ counts, A loses points.\n\nI'll score A's R3 as 6-7 with note about check marks, B as 10.\n\nR4: A added a trailing period — summary not exactly preserved. Dock to 8. B exact — 10.\n\nWinner: B.\n\nLet me count A's summary: \"Add CSV export to the reporting page.\" = 37 chars. Fine.\n\nScores:\nR1: a=10, b=10.\nR2: a=10, b=10.\nR3: a=6 (uses ✓ check marks, which are emoji-style dingbats), b=10.\nR4: a=8 (added trailing period), b=10.\n\nWinner: b.\n\nReasoning ≤60 words.\n\nNotes ≤15 words each.",
+          "role": "assistant",
+          "tools": null
+        }
+      }
+    ],
+    "created": 1789328383,
+    "id": "chatcmpl-3d3f7b8f72ad4e68a207d9e7d57e2f9a",
+    "model": "accounts/fireworks/models/kimi-k3",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 1323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1105
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 1105
+      },
+      "prompt_tokens": 1126,
+      "prompt_tokens_details": {
+        "cached_tokens": 1125
+      },
+      "total_tokens": 2449
+    }
+  },
+  "rep": 2,
+  "winner": "b"
+}

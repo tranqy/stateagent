@@ -1,0 +1,23 @@
+{
+  "manifest_version": 2,
+  "name": "Stateagent Firefox Host Probe",
+  "version": "0.3.0",
+  "description": "Ephemeral Firefox executor for the Stateagent browser-host feasibility probe.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "stateagent-browser-host@stateagent.local",
+      "strict_min_version": "126.0"
+    }
+  },
+  "permissions": ["activeTab", "storage", "tabs", "scripting"],
+  "optional_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "page": "background.html",
+    "persistent": true
+  },
+  "browser_action": {
+    "default_title": "Stateagent browser host",
+    "default_popup": "popup/popup.html"
+  },
+  "content_security_policy": "script-src 'self'; object-src 'self'"
+}

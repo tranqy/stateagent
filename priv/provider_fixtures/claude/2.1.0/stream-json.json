@@ -1,0 +1,61 @@
+{
+  "data": {
+    "status": "available",
+    "wire": [
+      {
+        "session_id": "session-fixture",
+        "subtype": "init",
+        "type": "system"
+      },
+      {
+        "message": {
+          "content": [
+            {
+              "text": "I will inspect it.",
+              "type": "text"
+            },
+            {
+              "id": "tool-fixture",
+              "input": {
+                "file_path": "mix.exs"
+              },
+              "name": "Read",
+              "type": "tool_use"
+            }
+          ],
+          "role": "assistant"
+        },
+        "session_id": "session-fixture",
+        "type": "assistant"
+      },
+      {
+        "message": {
+          "content": [
+            {
+              "content": "defmodule Stateagent.MixProject",
+              "is_error": false,
+              "tool_use_id": "tool-fixture",
+              "type": "tool_result"
+            }
+          ],
+          "role": "user"
+        },
+        "session_id": "session-fixture",
+        "type": "user"
+      },
+      {
+        "is_error": false,
+        "result": "Done",
+        "session_id": "session-fixture",
+        "subtype": "success",
+        "type": "result"
+      }
+    ]
+  },
+  "name": "successful-turn",
+  "protocol": "stream-json",
+  "provider": "claude",
+  "provider_version": "2.1.0",
+  "schema_version": 1,
+  "status": "current"
+}

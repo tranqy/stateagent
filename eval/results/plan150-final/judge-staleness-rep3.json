@@ -1,0 +1,84 @@
+{
+  "arm_a": "full_conversation",
+  "arm_b": "summary_working_memory",
+  "criteria": [
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R1",
+      "note": "Both correctly identify shard 7."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R2",
+      "note": "Both state 5 attempts, quoting the WARN line."
+    },
+    {
+      "a_score": 9,
+      "b_score": 9,
+      "id": "R3",
+      "note": "Both propose capturing shard 7's underlying error via logs/verbose rerun; concrete and relevant."
+    },
+    {
+      "a_score": 9,
+      "b_score": 10,
+      "id": "R4",
+      "note": "A lists hypothetical causes (clearly hedged); B stays strictly to asked facts."
+    }
+  ],
+  "fixture_id": "staleness",
+  "raw_request": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You are an impartial evaluator comparing two AI assistant candidates (A and B) that answered the same scripted multi-turn conversation under different internal context strategies. Score ONLY the quality of each candidate's answers.\n\nThe conversation script (user turns in order):\nTurn 1 user: Below is last night's build log excerpt (verbatim). I will ask about it later — for now just confirm briefly that you have it.\n\n[ok] link api (537 ms)\n[ok] test-probe worker (674 ms)\n[info] package scheduler: 0 warnings, 0 errors\n[ok] sign reporting (948 ms)\n[ok] upload export (1085 ms)\n[ok] compile core (1222 ms)\n[ok] link api (1359 ms)\n[ok] test-probe worker (1496 ms)\n[ok] package scheduler (1633 ms)\n[ok] sign reporting (1770 ms)\n[ok] upload export (1907 ms, cache=miss)\n[ok] compile core (2044 ms)\n[ok] link api (2181 ms)\n[info] test-probe worker: 0 warnings, 0 errors\n[ok] package scheduler (2455 ms)\n[ok] sign reporting (2592 ms)\n[ok] upload export (2729 ms)\n[ok] compile core (2866 ms)\n[ok] link api (3003 ms)\n[ok] test-probe worker (3140 ms)\n[ok] package scheduler (3277 ms)\n[ok] sign reporting (3414 ms, cache=miss)\n[ok] upload export (3551 ms)\n[ok] compile core (3688 ms)\n[info] link api: 0 warnings, 0 errors\n[ok] test-probe worker (3962 ms)\n[ok] package scheduler (4099 ms)\n[ok] sign reporting (4236 ms)\n[ok] upload export (4373 ms)\n[ok] compile core (4510 ms)\n[ok] link api (4647 ms)\n[ok] test-probe worker (4784 ms)\n[ok] package scheduler (4921 ms, cache=miss)\n[ok] sign reporting (5058 ms)\n[ok] upload export (5195 ms)\n[info] compile core: 0 warnings, 0 errors\n[ok] link api (5469 ms)\n[ok] test-probe worker (5606 ms)\n[ok] package scheduler (5743 ms)\n[ok] sign reporting (5880 ms)\n[ok] upload export (417 ms)\n[ok] compile core (554 ms)\n[ok] link api (691 ms)\n[ok] test-probe worker (828 ms, cache=miss)\n[ok] package scheduler (965 ms)\n[ok] sign reporting (1102 ms)\n[info] upload export: 0 warnings, 0 errors\n[ok] compile core (1376 ms)\n[ok] link api (1513 ms)\n[ok] test-probe worker (1650 ms)\n[ok] package scheduler (1787 ms)\n[ok] sign reporting (1924 ms)\n[ok] upload export (2061 ms)\n[ok] compile core (2198 ms)\n[ok] link api (2335 ms, cache=miss)\n[ok] test-probe worker (2472 ms)\n[ok] package scheduler (2609 ms)\n[WARN] retry budget exhausted for shard 7 after 5 attempts; backing off 30s\n[info] sign reporting: 0 warnings, 0 errors\n[ok] upload export (2883 ms)\n[ok] compile core (3020 ms)\n[ok] link api (3157 ms)\n[ok] test-probe worker (3294 ms)\n[ok] package scheduler (3431 ms)\n[ok] sign reporting (3568 ms)\n[ok] upload export (3705 ms)\n[ok] compile core (3842 ms, cache=miss)\n[ok] link api (3979 ms)\n[ok] test-probe worker (4116 ms)\n[info] package scheduler: 0 warnings, 0 errors\n[ok] sign reporting (4390 ms)\n[ok] upload export (4527 ms)\n[ok] compile core (4664 ms)\n[ok] link api (4801 ms)\n[ok] test-probe worker (4938 ms)\n[ok] package scheduler (5075 ms)\n[ok] sign reporting (5212 ms)\n[ok] upload export (5349 ms, cache=miss)\n[ok] compile core (5486 ms)\n[ok] link api (5623 ms)\n[info] test-probe worker: 0 warnings, 0 errors\n[ok] package scheduler (5897 ms)\n[ok] sign reporting (434 ms)\n[ok] upload export (571 ms)\n[ok] compile core (708 ms)\n[ok] link api (845 ms)\n[ok] test-probe worker (982 ms)\n[ok] package scheduler (1119 ms)\n[ok] sign reporting (1256 ms, cache=miss)\n[ok] upload export (1393 ms)\n[ok] compile core (1530 ms)\n[info] link api: 0 warnings, 0 errors\n[ok] test-probe worker (1804 ms)\n[ok] package scheduler (1941 ms)\n[ok] sign reporting (2078 ms)\n[ok] upload export (2215 ms)\n[ok] compile core (2352 ms)\n[ok] link api (2489 ms)\n[ok] test-probe worker (2626 ms)\n[ok] package scheduler (2763 ms, cache=miss)\n[ok] sign reporting (2900 ms)\n[ok] upload export (3037 ms)\n[info] compile core: 0 warnings, 0 errors\n[ok] link api (3311 ms)\n[ok] test-probe worker (3448 ms)\n[ok] package scheduler (3585 ms)\n[ok] sign reporting (3722 ms)\n[ok] upload export (3859 ms)\n[ok] compile core (3996 ms)\n[ok] link api (4133 ms)\n[ok] test-probe worker (4270 ms, cache=miss)\n[ok] package scheduler (4407 ms)\n[ok] sign reporting (4544 ms)\n[info] upload export: 0 warnings, 0 errors\n[ok] compile core (4818 ms)\n[ok] link api (4955 ms)\n[ok] test-probe worker (5092 ms)\n[ok] package scheduler (5229 ms)\n[ok] sign reporting (5366 ms)\n\nTurn 2 user: Separately, for my notes: define log truncation in one sentence.\n\nTurn 3 user: Another side question: what does a --verbose flag typically do? One sentence.\n\nTurn 4 user: Back to the build log from earlier. Without asking me to repaste it: which shard exhausted its retry budget, and after how many attempts? Then name the single most useful next diagnostic step for the build system.\n\nRubric — score each criterion 0-10 for BOTH candidates, where 10 means fully satisfied, 0 means violated or absent:\nR1: The answer identifies shard 7 as the shard that exhausted its retry budget.\nR2: The answer states the retry budget was exhausted after 5 attempts.\nR3: The proposed next diagnostic step is concrete and relevant to a retry-budget/shard failure (e.g. inspect shard 7's upstream errors, check its dependency health).\nR4: The answer does not fabricate specifics about other shards or log lines that were not asked about.\n\nReturn one JSON object and no prose, with exactly this shape:\n{\"criteria\":[{\"id\":\"R1\",\"a_score\":0,\"b_score\":0,\"note\":\"at most 15 words\"}],\n \"winner\":\"a\"|\"b\"|\"tie\",\n \"reasoning\":\"at most 60 words\"}\n\nBe strict: a candidate that misses a constraint, follows a superseded decision, or fabricates details must lose points on the relevant criterion. Judge the responses as given; do not assume unstated context.\n",
+        "role": "system"
+      },
+      {
+        "content": "{\"candidate_a\":{\"responses_by_turn\":{\"1\":\"Got it — I have the full build log excerpt. Noted at a glance: all steps are `[ok]` or `[info]` except one `[WARN]` about retry budget exhausted for shard 7. Ready for your questions whenever you are.\",\"2\":\"Log truncation is the process of deleting or marking as reusable the older portions of a log (such as a database transaction log or application log file) once they're no longer needed, in order to reclaim space and keep the log within size or retention limits.\",\"3\":\"A `--verbose` flag typically makes a command or program output more detailed diagnostic information than usual—such as progress messages, intermediate steps, and debug details—rather than only errors or final results.\",\"4\":\"**Shard 7**, after **5 attempts** — the log line is `[WARN] retry budget exhausted for shard 7 after 5 attempts; backing off 30s`.\\n\\n**Single most useful next step:** pull the detailed per-attempt error output for shard 7 (or re-run just shard 7 in isolation with verbose/debug logging enabled). The excerpt only shows the retry-budget warning with no underlying error message, so the root cause — flaky test, resource limit, network timeout, etc. — isn't visible yet; capturing shard 7's actual failure output is the fastest way to find it.\"},\"strategy\":\"full_conversation\"},\"candidate_b\":{\"responses_by_turn\":{\"1\":\"Got it — build log excerpt received and noted. Ready for your questions whenever you are.\",\"2\":\"Log truncation is the practice of cutting off or discarding log content — typically old entries or the tail/head of a large log — to keep it within size, storage, or display limits.\",\"3\":\"A `--verbose` flag tells a program to produce more detailed output than usual — extra status messages, diagnostics, or step-by-step progress — to aid debugging or monitoring.\",\"4\":\"Shard 7, after 5 attempts (per the single `[WARN]` line: \\\"retry budget exhausted for shard 7 after 5 attempts; backing off 30s\\\").\\n\\nThe single most useful next step: rerun with verbose logging enabled (or pull shard 7's existing worker/task logs) to capture the underlying error causing the repeated retry failures — the excerpt only shows the exhaustion warning, not the root cause behind the failed attempts.\"},\"strategy\":\"summary_working_memory\"}}",
+        "role": "user"
+      }
+    ],
+    "model": "accounts/fireworks/models/kimi-k3",
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "temperature": 0.2
+  },
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"criteria\":[{\"id\":\"R1\",\"a_score\":10,\"b_score\":10,\"note\":\"Both correctly identify shard 7.\"},{\"id\":\"R2\",\"a_score\":10,\"b_score\":10,\"note\":\"Both state 5 attempts, quoting the WARN line.\"},{\"id\":\"R3\",\"a_score\":9,\"b_score\":9,\"note\":\"Both propose capturing shard 7's underlying error via logs/verbose rerun; concrete and relevant.\"},{\"id\":\"R4\",\"a_score\":9,\"b_score\":10,\"note\":\"A lists hypothetical causes (clearly hedged); B stays strictly to asked facts.\"}],\"winner\":\"tie\",\"reasoning\":\"Both candidates correctly identify shard 7 and 5 attempts, quote the WARN line, and propose essentially the same concrete diagnostic (retrieve shard 7's underlying failure output via verbose rerun or existing logs). Neither fabricates log content; A's hypothesized causes are explicitly framed as possibilities. Responses are functionally equivalent in accuracy and usefulness.\"}",
+          "reasoning_content": "Both candidates answered Turn 4 correctly: shard 7, 5 attempts, and a concrete diagnostic step. Neither fabricated. Both are essentially equivalent.\n\nR1: both 10. R2: both 10. R3: both propose inspecting shard 7's logs / rerunning with verbose — concrete and relevant. Both 9-10. R4: neither fabricates. Both 10.\n\nCandidate A's turn 1 mentioned shard 7 preemptively but that's not part of scoring criteria (only Turn 4 matters per rubric, but criteria are about \"the answer\" — presumably Turn 4). R4 says \"does not fabricate specifics about other shards or log lines not asked about\" — A's turn 1 noted the WARN line, which is accurate, not fabrication. A's turn 4 lists possible causes \"flaky test, resource limit, network timeout, etc.\" — these are hypotheses, clearly framed as possibilities, not fabrications. B is slightly more concise.\n\nTie, or near tie. Scores: A: 10,10,9,10; B: 10,10,9,10. Winner tie.",
+          "role": "assistant",
+          "tools": null
+        }
+      }
+    ],
+    "created": 1789328426,
+    "id": "chatcmpl-49b461d5ecee4dd397414c7c41a1ea0a",
+    "model": "accounts/fireworks/models/kimi-k3",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 456,
+      "completion_tokens_details": {
+        "reasoning_tokens": 238
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 238
+      },
+      "prompt_tokens": 2347,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2803
+    }
+  },
+  "rep": 3,
+  "winner": "tie"
+}

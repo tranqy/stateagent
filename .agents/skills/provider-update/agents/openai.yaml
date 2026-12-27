@@ -1,0 +1,4 @@
+interface:
+  display_name: "Provider Update"
+  short_description: "Audit and refresh provider compatibility"
+  default_prompt: "Use $provider-update to audit provider compatibility safely and produce a reviewable report."

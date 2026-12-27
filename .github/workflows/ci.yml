@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: browser_extension/firefox
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      # The extension has no dependencies, so there is nothing to install.
+      - name: Run Firefox extension tests
+        run: npm test
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MIX_ENV: test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Erlang and Elixir
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          otp-version: "29"
+          elixir-version: "1.20"
+
+      # _build carries compiled deps; priv/plts carries the dialyzer PLT so
+      # static analysis stays incremental (keeping dialyzer cheap).
+      - name: Restore dependency, build, and PLT caches
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            deps
+            _build
+            priv/plts
+          key: ${{ runner.os }}-otp-29-elixir-1.20-${{ hashFiles('mix.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-otp-29-elixir-1.20-
+
+      # Pin Hex: on 2.7.0 `mix hex.audit` reports security advisories as well
+      # as retirements; older releases (e.g. 2.3.2) check retirements only and
+      # would pass the audit below silently, so don't let it float.
+      - name: Install pinned Hex
+        run: mix local.hex 2.7.0 --force
+
+      - name: Install dependencies
+        run: mix deps.get
+
+      # Fails on any locked package with a security advisory or a
+      # retirement. Advisory data is fetched live from hex.pm, and the task
+      # fails closed if it can't be. Must run before anything loads the app.
+      # Acknowledge a non-applicable advisory via `hex: [ignore_advisories:
+      # [...]]` in mix.exs, with a comment saying why.
+      - name: Audit dependencies (advisories and retirements)
+        run: mix hex.audit
+
+      - name: Check formatting
+        run: mix format --check-formatted
+
+      - name: Compile without warnings
+        run: mix compile --warnings-as-errors
+
+      - name: Static analysis (credo, strict)
+        run: mix credo --strict
+
+      - name: Type check (dialyzer)
+        run: mix dialyzer
+
+      - name: Run tests with coverage
+        run: mix coveralls.html

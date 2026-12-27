@@ -1,0 +1,14 @@
+{
+  "protocol_version": 1,
+  "kind": "request",
+  "message_id": "msg-fixture-request-0001",
+  "connection_generation": "generation-fixture-0001",
+  "sequence": 4,
+  "sent_at": "2026-08-30T13:30:00Z",
+  "body": {
+    "request_id": "request-fixture-0001",
+    "operation": "browser_snapshot",
+    "deadline_ms": 1788096660000,
+    "params": {"attachment_id": "attachment-fixture-0001", "document_id": "document-fixture-0001"}
+  }
+}

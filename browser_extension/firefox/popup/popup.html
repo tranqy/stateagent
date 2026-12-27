@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="popup.css"><title>Stateagent host</title></head>
+<body>
+  <main>
+    <header><span class="mark">S</span><div><h1>Firefox Host</h1><p id="connection">Disconnected</p></div></header>
+    <form id="connection-form">
+      <label>Stateagent URL<input id="base-url" type="url" required placeholder="http://localhost:4000"></label>
+      <label>Pairing code<input id="pairing-code" type="password" autocomplete="off" placeholder="One-time code"></label>
+      <button id="connect" type="submit">Save &amp; connect</button>
+    </form>
+    <section class="target">
+      <label class="check"><input id="grant-origin" type="checkbox"> Keep access to this origin</label>
+      <div class="actions"><button id="attach" type="button">Attach selected tab</button><button id="detach" type="button" class="secondary">Detach</button></div>
+      <p id="target">No tab attached</p>
+    </section>
+    <details><summary>Frozen capabilities</summary><pre id="capabilities">Not announced</pre></details>
+    <p id="error" role="alert"></p>
+  </main><script type="module" src="popup.js"></script>
+</body></html>

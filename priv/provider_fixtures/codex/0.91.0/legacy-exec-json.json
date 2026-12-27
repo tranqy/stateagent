@@ -1,0 +1,34 @@
+{
+  "data": {
+    "status": "available",
+    "wire": [
+      {
+        "command": "mix test",
+        "exit_code": 0,
+        "id": "legacy-command",
+        "output": "ok",
+        "type": "command_execution"
+      },
+      {
+        "id": "legacy-mcp",
+        "method": "read",
+        "params": {
+          "path": "mix.exs"
+        },
+        "server": "filesystem",
+        "type": "mcp_call"
+      },
+      {
+        "id": "legacy-search",
+        "query": "Phoenix LiveView docs",
+        "type": "web_search_call"
+      }
+    ]
+  },
+  "name": "legacy-wire-only",
+  "protocol": "exec-jsonl-legacy",
+  "provider": "codex",
+  "provider_version": "0.91.0",
+  "schema_version": 1,
+  "status": "historical"
+}

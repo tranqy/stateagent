@@ -1,0 +1,26 @@
+{
+  "data": {
+    "endpoints": {
+      "config": {
+        "status": "available"
+      },
+      "config/providers": {
+        "providers": [
+          "anthropic"
+        ],
+        "status": "available"
+      },
+      "global/health": {
+        "status": "available",
+        "version": "1.0.170"
+      }
+    },
+    "status": "available"
+  },
+  "name": "probe",
+  "protocol": "server-http-evidence",
+  "provider": "opencode",
+  "provider_version": "1.0.170",
+  "schema_version": 1,
+  "status": "current"
+}

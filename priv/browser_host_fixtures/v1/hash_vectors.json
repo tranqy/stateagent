@@ -1,0 +1,4 @@
+[
+  {"name":"key_order","value":{"z":1,"a":2},"canonical":"{\"a\":2,\"z\":1}","sha256":"c2985c5ba6f7d2a55e768f92490ca09388e95bc4cccb9fdf11b15f4d42f93e73"},
+  {"name":"unicode_and_nested","value":{"label":"Firefox 🦊","nested":{"enabled":true,"items":[null,-7,42]}},"canonical":"{\"label\":\"Firefox 🦊\",\"nested\":{\"enabled\":true,\"items\":[null,-7,42]}}","sha256":"8bdfd34e6d6148a53e21f01fbc8b275d20e91d6a83e982adde3b9d122540f57a"}
+]

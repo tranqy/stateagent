@@ -1,0 +1,70 @@
+{
+  "context_strategy": "full_conversation",
+  "duration_ms": 18756,
+  "event_count": 34,
+  "final_projection_version": 0,
+  "input_tokens": 4963,
+  "integrations": [],
+  "integrator_input_tokens": 0,
+  "integrator_output_tokens": 0,
+  "output_tokens": 774,
+  "replay_consistency": {
+    "all_match": false,
+    "boundaries": 0,
+    "divergences": [],
+    "matched": 0,
+    "reason": "not_summary"
+  },
+  "session_id": "sess-eval-plan150-constraints-full_conversation-rep3",
+  "state": "ended",
+  "tool_set_stable": true,
+  "traceability": {
+    "entries": 0,
+    "ok": false,
+    "reason": "no_projection",
+    "sourced_entries": 0,
+    "unresolved_ids": []
+  },
+  "turns": [
+    {
+      "input_tokens": 847,
+      "latency_ms": 6752,
+      "output_tokens": 353,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 1,
+      "wire_est_tokens": 186,
+      "wire_message_count": 2
+    },
+    {
+      "input_tokens": 1237,
+      "latency_ms": 2506,
+      "output_tokens": 100,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 2,
+      "wire_est_tokens": 620,
+      "wire_message_count": 4
+    },
+    {
+      "input_tokens": 1377,
+      "latency_ms": 2336,
+      "output_tokens": 65,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 3,
+      "wire_est_tokens": 780,
+      "wire_message_count": 6
+    },
+    {
+      "input_tokens": 1502,
+      "latency_ms": 4515,
+      "output_tokens": 256,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 4,
+      "wire_est_tokens": 915,
+      "wire_message_count": 8
+    }
+  ]
+}

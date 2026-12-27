@@ -1,0 +1,75 @@
+{
+  "fixtures": [
+    {
+      "file": "claude/2.1.0/probe.json",
+      "name": "probe",
+      "protocol": "cli-evidence",
+      "provider": "claude",
+      "provider_version": "2.1.0",
+      "review": "manual",
+      "source": "mix provider.probe staged artifact",
+      "status": "current"
+    },
+    {
+      "file": "claude/2.1.0/stream-json.json",
+      "name": "successful-turn",
+      "protocol": "stream-json",
+      "provider": "claude",
+      "provider_version": "2.1.0",
+      "review": "manual",
+      "source": "reviewed sanitized operator sample",
+      "status": "current"
+    },
+    {
+      "file": "codex/0.91.0/exec-json.json",
+      "name": "normalized-tools",
+      "protocol": "exec-jsonl",
+      "provider": "codex",
+      "provider_version": "0.91.0",
+      "review": "manual",
+      "source": "reviewed sanitized operator sample",
+      "status": "current"
+    },
+    {
+      "file": "codex/0.91.0/legacy-exec-json.json",
+      "name": "legacy-wire-only",
+      "protocol": "exec-jsonl-legacy",
+      "provider": "codex",
+      "provider_version": "0.91.0",
+      "review": "manual",
+      "source": "reviewed sanitized replay sample",
+      "status": "historical"
+    },
+    {
+      "file": "codex/0.91.0/probe.json",
+      "name": "probe",
+      "protocol": "cli-app-server-evidence",
+      "provider": "codex",
+      "provider_version": "0.91.0",
+      "review": "manual",
+      "source": "mix provider.probe staged artifact",
+      "status": "current"
+    },
+    {
+      "file": "opencode/1.0.170/http.json",
+      "name": "successful-turn",
+      "protocol": "server-http",
+      "provider": "opencode",
+      "provider_version": "1.0.170",
+      "review": "manual",
+      "source": "reviewed sanitized HTTP sample",
+      "status": "current"
+    },
+    {
+      "file": "opencode/1.0.170/probe.json",
+      "name": "probe",
+      "protocol": "server-http-evidence",
+      "provider": "opencode",
+      "provider_version": "1.0.170",
+      "review": "manual",
+      "source": "mix provider.probe staged artifact",
+      "status": "current"
+    }
+  ],
+  "schema_version": 1
+}

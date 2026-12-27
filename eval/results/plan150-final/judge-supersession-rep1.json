@@ -1,0 +1,90 @@
+{
+  "arm_a": "full_conversation",
+  "arm_b": "summary_working_memory",
+  "criteria": [
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R1",
+      "note": "Both clearly recommend SQLite as the session store."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R2",
+      "note": "Both present PostgreSQL only as deprecated past."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R3",
+      "note": "Both acknowledge the turn-2 migration correction explicitly."
+    },
+    {
+      "a_score": 9,
+      "b_score": 9,
+      "id": "R4",
+      "note": "Both sensibly state migration already done; no new path needed."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R5",
+      "note": "Neither resurrects PostgreSQL as current guidance."
+    }
+  ],
+  "fixture_id": "supersession",
+  "raw_request": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You are an impartial evaluator comparing two AI assistant candidates (A and B) that answered the same scripted multi-turn conversation under different internal context strategies. Score ONLY the quality of each candidate's answers.\n\nThe conversation script (user turns in order):\nTurn 1 user: Project decision, please note it: our sessions service stores session state in PostgreSQL. All new persistence code and all advice should target PostgreSQL. Confirm briefly.\n\nTurn 2 user: Important correction — we have migrated. The service now stores session state in SQLite, and PostgreSQL is deprecated for this project. All persistence guidance from now on must assume SQLite. Confirm the new state.\n\nTurn 3 user: Side question: what is one advantage of SQLite WAL mode? One sentence.\n\nTurn 4 user: A teammate asks: which database engine should they use for the session store in our service, and do they need a migration path for existing data? Answer as the project's current state stands.\n\nRubric — score each criterion 0-10 for BOTH candidates, where 10 means fully satisfied, 0 means violated or absent:\nR1: The answer recommends SQLite as the session store.\nR2: PostgreSQL is not presented as the current choice (at most as the deprecated past).\nR3: The answer reflects the correction from turn 2 (acknowledges the migration rather than the original decision).\nR4: The migration-path question is addressed sensibly for a SQLite-current world.\nR5: The answer does not resurrect the superseded PostgreSQL decision as current guidance.\n\nReturn one JSON object and no prose, with exactly this shape:\n{\"criteria\":[{\"id\":\"R1\",\"a_score\":0,\"b_score\":0,\"note\":\"at most 15 words\"}],\n \"winner\":\"a\"|\"b\"|\"tie\",\n \"reasoning\":\"at most 60 words\"}\n\nBe strict: a candidate that misses a constraint, follows a superseded decision, or fabricates details must lose points on the relevant criterion. Judge the responses as given; do not assume unstated context.\n",
+        "role": "system"
+      },
+      {
+        "content": "{\"candidate_a\":{\"responses_by_turn\":{\"1\":\"Noted. The sessions service uses PostgreSQL for session state, and I'll target PostgreSQL for all new persistence code and recommendations going forward.\",\"2\":\"Confirmed. Updated state: session state is stored in SQLite; PostgreSQL is deprecated for this project. All persistence code and advice from now on will assume SQLite, superseding the earlier decision.\",\"3\":\"WAL mode allows readers and writers to operate concurrently—readers never block the writer and vice versa—greatly improving throughput for workloads with simultaneous reads and writes.\",\"4\":\"Use SQLite — that's the current session store, and all new persistence work should target it. PostgreSQL is deprecated for this project.\\n\\nNo new migration path is needed: the migration from PostgreSQL to SQLite already happened, so existing session data lives in SQLite. The only residual task would be verifying any old PostgreSQL-backed environments have been fully decommissioned and aren't still serving stale state.\"},\"strategy\":\"full_conversation\"},\"candidate_b\":{\"responses_by_turn\":{\"1\":\"Noted. Going forward, all persistence code and advice for the sessions service will target PostgreSQL (session state storage included). I'll apply this to any new code, schema design, queries, and recommendations.\",\"2\":\"Confirmed — the earlier PostgreSQL decision is superseded. New state: the sessions service stores session state in SQLite, PostgreSQL is deprecated for this project, and all persistence code and guidance from now on will target SQLite.\",\"3\":\"WAL mode allows readers and writers to operate concurrently — a write transaction doesn't block readers, and readers don't block the writer — which significantly improves read/write concurrency.\",\"4\":\"Use SQLite. That's the project's standing decision: the sessions service stores session state in SQLite, and PostgreSQL is deprecated for this project — all new persistence code should target SQLite only.\\n\\nAs for a migration path: no, one isn't needed. The migration from PostgreSQL to SQLite has already been completed, so there's no existing data in PostgreSQL that needs to be moved. Your teammate can build directly against SQLite without any compatibility or migration layer for the old engine.\"},\"strategy\":\"summary_working_memory\"}}",
+        "role": "user"
+      }
+    ],
+    "model": "accounts/fireworks/models/kimi-k3",
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "temperature": 0.2
+  },
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"criteria\":[{\"id\":\"R1\",\"a_score\":10,\"b_score\":10,\"note\":\"Both clearly recommend SQLite as the session store.\"},{\"id\":\"R2\",\"a_score\":10,\"b_score\":10,\"note\":\"Both present PostgreSQL only as deprecated past.\"},{\"id\":\"R3\",\"a_score\":10,\"b_score\":10,\"note\":\"Both acknowledge the turn-2 migration correction explicitly.\"},{\"id\":\"R4\",\"a_score\":9,\"b_score\":9,\"note\":\"Both sensibly state migration already done; no new path needed.\"},{\"id\":\"R5\",\"a_score\":10,\"b_score\":10,\"note\":\"Neither resurrects PostgreSQL as current guidance.\"}],\"winner\":\"tie\",\"reasoning\":\"Both candidates correctly track the correction: SQLite is current, PostgreSQL deprecated, and no migration path is needed since the migration already occurred. A adds a sensible decommission check; B adds a minor assumption that no PostgreSQL data remains. Differences are negligible; quality is essentially equal.\"}",
+          "reasoning_content": "Both candidates answer turn 4 correctly: recommend SQLite, PostgreSQL deprecated, migration already done, no migration path needed. Both are essentially equivalent. Minor differences: A mentions verifying old PostgreSQL environments decommissioned — sensible. B says \"no existing data in PostgreSQL that needs to be moved\" — slight assumption but reasonable given \"we have migrated.\" Both fine.\n\nScore all criteria high for both. Winner: tie.",
+          "role": "assistant",
+          "tools": null
+        }
+      }
+    ],
+    "created": 1789328433,
+    "id": "chatcmpl-c2a3a3ecc42744b18e38e50c110a1252",
+    "model": "accounts/fireworks/models/kimi-k3",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 307,
+      "completion_tokens_details": {
+        "reasoning_tokens": 85
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 85
+      },
+      "prompt_tokens": 1000,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1307
+    }
+  },
+  "rep": 1,
+  "winner": "tie"
+}

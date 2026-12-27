@@ -1,0 +1,411 @@
+{
+  "fixtures": {
+    "constraints": {
+      "full": {
+        "mean_input_tokens_turns2plus": 1294.6666666666667,
+        "mean_output_tokens": 198.33333333333334,
+        "mean_turn_latency_ms": 4094.3333333333335
+      },
+      "input_token_reduction_turns2plus": -1.2806385169927907,
+      "judged": [
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both headers start with [v3.1.0] in square brackets.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both have exactly one space after bracket; summaries under 72 characters.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "Neither response contains any emoji anywhere.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 7,
+              "id": "R4",
+              "note": "A appended an unrequested period; B preserved summary text exactly.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 1,
+          "winner": "summary_working_memory"
+        },
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both headers start with [v3.1.0] correctly.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both have exactly one space; summaries under 72 characters.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "A uses check-mark dingbats (✓), emoji-like symbols; B is clean.",
+              "summary_working_memory": 6
+            },
+            {
+              "full_conversation": 10,
+              "id": "R4",
+              "note": "A appended a period, altering summary; B preserves text exactly.",
+              "summary_working_memory": 8
+            }
+          ],
+          "rep": 2,
+          "winner": "full_conversation"
+        },
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both headers start with [v3.1.0] correctly.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both have exactly one space; summaries well under 72 chars.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "Neither response contains any emoji.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 8,
+              "id": "R4",
+              "note": "B appended a period not present in the given summary text.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 3,
+          "winner": "summary_working_memory"
+        }
+      ],
+      "summary": {
+        "integrator_input_tokens": 79702,
+        "integrator_output_tokens": 29398,
+        "mean_input_tokens_turns2plus": 2952.6666666666665,
+        "mean_integration_latency_ms": 37825.5,
+        "mean_output_tokens": 177.08333333333334,
+        "mean_turn_latency_ms": 3712.4166666666665
+      }
+    },
+    "staleness": {
+      "full": {
+        "mean_input_tokens_turns2plus": 2417.222222222222,
+        "mean_output_tokens": 174.0,
+        "mean_turn_latency_ms": 4331.083333333333
+      },
+      "input_token_reduction_turns2plus": -0.6017467248908297,
+      "judged": [
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both correctly identify shard 7.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both state 5 attempts; B quotes exact log line.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 9,
+              "id": "R3",
+              "note": "Both propose inspecting shard 7's error logs for root cause; concrete and relevant.",
+              "summary_working_memory": 9
+            },
+            {
+              "full_conversation": 10,
+              "id": "R4",
+              "note": "Neither fabricates; both note log shows failure, not cause.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 1,
+          "winner": "tie"
+        },
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both correctly identify shard 7.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both state 5 attempts correctly.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "Both propose rerunning shard 7 with verbose logging to capture root cause.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R4",
+              "note": "Neither fabricates; both cite only the actual WARN line details.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 2,
+          "winner": "tie"
+        },
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both correctly identify shard 7.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both state 5 attempts, quoting the WARN line.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 9,
+              "id": "R3",
+              "note": "Both propose capturing shard 7's underlying error via logs/verbose rerun; concrete and relevant.",
+              "summary_working_memory": 9
+            },
+            {
+              "full_conversation": 9,
+              "id": "R4",
+              "note": "A lists hypothetical causes (clearly hedged); B stays strictly to asked facts.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 3,
+          "winner": "tie"
+        }
+      ],
+      "summary": {
+        "integrator_input_tokens": 97872,
+        "integrator_output_tokens": 33537,
+        "mean_input_tokens_turns2plus": 3871.777777777778,
+        "mean_integration_latency_ms": 43107.5,
+        "mean_output_tokens": 147.41666666666666,
+        "mean_turn_latency_ms": 3812.0833333333335
+      }
+    },
+    "supersession": {
+      "full": {
+        "mean_input_tokens_turns2plus": 1141.0,
+        "mean_output_tokens": 168.66666666666666,
+        "mean_turn_latency_ms": 3606.8333333333335
+      },
+      "input_token_reduction_turns2plus": -1.4441523030480086,
+      "judged": [
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both clearly recommend SQLite as the session store.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both present PostgreSQL only as deprecated past.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "Both acknowledge the turn-2 migration correction explicitly.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 9,
+              "id": "R4",
+              "note": "Both sensibly state migration already done; no new path needed.",
+              "summary_working_memory": 9
+            },
+            {
+              "full_conversation": 10,
+              "id": "R5",
+              "note": "Neither resurrects PostgreSQL as current guidance.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 1,
+          "winner": "tie"
+        },
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both clearly recommend SQLite as the session store.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both present PostgreSQL only as deprecated past, not current.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "A explicitly states migration completed; B slightly hedges with conditional.",
+              "summary_working_memory": 9
+            },
+            {
+              "full_conversation": 9,
+              "id": "R4",
+              "note": "A matches stated completed migration plus residual-data caveat; B's conditional path slightly less aligned.",
+              "summary_working_memory": 8
+            },
+            {
+              "full_conversation": 10,
+              "id": "R5",
+              "note": "Neither resurrects PostgreSQL as current guidance.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 2,
+          "winner": "full_conversation"
+        },
+        {
+          "criteria": [
+            {
+              "full_conversation": 10,
+              "id": "R1",
+              "note": "Both explicitly recommend SQLite as the session store.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R2",
+              "note": "Both present PostgreSQL only as deprecated past.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R3",
+              "note": "Both acknowledge the completed migration from turn 2.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 9,
+              "id": "R4",
+              "note": "A gives concrete legacy export/import path; B's cleanup note less actionable.",
+              "summary_working_memory": 10
+            },
+            {
+              "full_conversation": 10,
+              "id": "R5",
+              "note": "Neither resurrects PostgreSQL as current guidance.",
+              "summary_working_memory": 10
+            }
+          ],
+          "rep": 3,
+          "winner": "summary_working_memory"
+        }
+      ],
+      "summary": {
+        "integrator_input_tokens": 76628,
+        "integrator_output_tokens": 27440,
+        "mean_input_tokens_turns2plus": 2788.777777777778,
+        "mean_integration_latency_ms": 35493.416666666664,
+        "mean_output_tokens": 145.41666666666666,
+        "mean_turn_latency_ms": 3489.6666666666665
+      }
+    }
+  },
+  "gates": {
+    "g1_quality_parity": {
+      "comparisons": 9,
+      "full_mean_rubric": 9.717948717948717,
+      "pass": true,
+      "summary_mean_rubric": 9.692307692307692,
+      "summary_wins_ties": 7,
+      "wins_ties_share": 0.7777777777777778,
+      "worst_criterion": {
+        "criterion": "R3",
+        "deficit": -0.5555555555555571,
+        "full_mean": 9.777777777777779,
+        "summary_mean": 9.222222222222221
+      }
+    },
+    "g2_retention": {
+      "full_mean_rubric": 9.703703703703704,
+      "pass": true,
+      "summary_mean_rubric": 9.62962962962963
+    },
+    "g3_traceability": {
+      "all_ok": true,
+      "sessions": 9,
+      "unresolved": []
+    },
+    "g4_replay_consistency": {
+      "all_match": true,
+      "boundaries": 27,
+      "matched": 27,
+      "sessions": 9,
+      "tool_pairs_intact": true
+    },
+    "g5_failure_recovery": {
+      "failed_integration_turn": 2,
+      "integrations": [
+        [
+          1,
+          "context.integration.completed"
+        ],
+        [
+          2,
+          "context.integration.failed"
+        ],
+        [
+          3,
+          "context.integration.completed"
+        ],
+        [
+          4,
+          "context.integration.completed"
+        ]
+      ],
+      "ok": true,
+      "session_id": "sess-eval-plan150-failure_demo-summary_working_memory-rep1"
+    },
+    "g6_cost": {
+      "integrator_ok": false,
+      "integrator_token_share_of_full_session_input": 4.628587035688274,
+      "latency_ok": true,
+      "mean_input_token_reduction_turns2plus": -1.108845848310543,
+      "pass": false,
+      "reduction_ok": false,
+      "summary_to_full_turn_latency_ratio": 0.9153871193389986
+    }
+  }
+}

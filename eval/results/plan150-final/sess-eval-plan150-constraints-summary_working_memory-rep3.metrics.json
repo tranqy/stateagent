@@ -1,0 +1,101 @@
+{
+  "context_strategy": "summary_working_memory",
+  "duration_ms": 156835,
+  "event_count": 51,
+  "final_projection_version": 4,
+  "input_tokens": 9228,
+  "integrations": [
+    {
+      "input_tokens": 10049,
+      "latency_ms": 36065,
+      "output_tokens": 2083,
+      "projection_version": 1,
+      "status": "context.integration.completed",
+      "turn": 1
+    },
+    {
+      "input_tokens": 4517,
+      "latency_ms": 39194,
+      "output_tokens": 2607,
+      "projection_version": 2,
+      "status": "context.integration.completed",
+      "turn": 2
+    },
+    {
+      "input_tokens": 5187,
+      "latency_ms": 21507,
+      "output_tokens": 1581,
+      "projection_version": 3,
+      "status": "context.integration.completed",
+      "turn": 3
+    },
+    {
+      "input_tokens": 5877,
+      "latency_ms": 42796,
+      "output_tokens": 2466,
+      "projection_version": 4,
+      "status": "context.integration.completed",
+      "turn": 4
+    }
+  ],
+  "integrator_input_tokens": 25630,
+  "integrator_output_tokens": 8737,
+  "output_tokens": 748,
+  "replay_consistency": {
+    "all_match": true,
+    "boundaries": 3,
+    "divergences": [],
+    "matched": 3
+  },
+  "session_id": "sess-eval-plan150-constraints-summary_working_memory-rep3",
+  "state": "ended",
+  "tool_set_stable": true,
+  "traceability": {
+    "entries": 28,
+    "ok": true,
+    "sourced_entries": 17,
+    "unresolved_ids": []
+  },
+  "turns": [
+    {
+      "input_tokens": 847,
+      "latency_ms": 5786,
+      "output_tokens": 274,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 1,
+      "wire_est_tokens": 186,
+      "wire_message_count": 2
+    },
+    {
+      "input_tokens": 2497,
+      "latency_ms": 2177,
+      "output_tokens": 78,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 2,
+      "wire_est_tokens": 1824,
+      "wire_message_count": 5
+    },
+    {
+      "input_tokens": 2920,
+      "latency_ms": 1479,
+      "output_tokens": 54,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 3,
+      "wire_est_tokens": 2253,
+      "wire_message_count": 7
+    },
+    {
+      "input_tokens": 2964,
+      "latency_ms": 5526,
+      "output_tokens": 342,
+      "rounds": 1,
+      "tool_pairs_intact": true,
+      "turn": 4,
+      "wire_est_tokens": 2282,
+      "wire_message_count": 7
+    }
+  ]
+}

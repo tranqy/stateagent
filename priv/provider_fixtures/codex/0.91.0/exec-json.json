@@ -1,0 +1,150 @@
+{
+  "data": {
+    "status": "available",
+    "wire": [
+      {
+        "thread_id": "thread-fixture",
+        "type": "thread.started"
+      },
+      {
+        "item": {
+          "command": "mix test",
+          "id": "cmd-ok",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      {
+        "item": {
+          "aggregated_output": "1 test, 0 failures",
+          "command": "mix test",
+          "exit_code": 0,
+          "id": "cmd-ok",
+          "status": "completed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      },
+      {
+        "item": {
+          "command": "false",
+          "id": "cmd-failed",
+          "status": "in_progress",
+          "type": "command_execution"
+        },
+        "type": "item.started"
+      },
+      {
+        "item": {
+          "aggregated_output": "command failed",
+          "command": "false",
+          "exit_code": 1,
+          "id": "cmd-failed",
+          "status": "failed",
+          "type": "command_execution"
+        },
+        "type": "item.completed"
+      },
+      {
+        "item": {
+          "arguments": {
+            "path": "mix.exs"
+          },
+          "id": "mcp-ok",
+          "server": "filesystem",
+          "status": "in_progress",
+          "tool": "read",
+          "type": "mcp_tool_call"
+        },
+        "type": "item.started"
+      },
+      {
+        "item": {
+          "arguments": {
+            "path": "mix.exs"
+          },
+          "id": "mcp-ok",
+          "result": {
+            "content": "defmodule Stateagent.MixProject"
+          },
+          "server": "filesystem",
+          "status": "completed",
+          "tool": "read",
+          "type": "mcp_tool_call"
+        },
+        "type": "item.completed"
+      },
+      {
+        "item": {
+          "arguments": {
+            "path": "missing"
+          },
+          "id": "mcp-failed",
+          "server": "filesystem",
+          "status": "in_progress",
+          "tool": "read",
+          "type": "mcp_tool_call"
+        },
+        "type": "item.started"
+      },
+      {
+        "item": {
+          "arguments": {
+            "path": "missing"
+          },
+          "error": {
+            "message": "not found"
+          },
+          "id": "mcp-failed",
+          "server": "filesystem",
+          "status": "failed",
+          "tool": "read",
+          "type": "mcp_tool_call"
+        },
+        "type": "item.completed"
+      },
+      {
+        "item": {
+          "id": "search-ok",
+          "query": "Phoenix LiveView docs",
+          "status": "in_progress",
+          "type": "web_search"
+        },
+        "type": "item.started"
+      },
+      {
+        "item": {
+          "id": "search-ok",
+          "query": "Phoenix LiveView docs",
+          "results": [
+            {
+              "title": "LiveView",
+              "url": "https://hexdocs.pm/phoenix_live_view"
+            }
+          ],
+          "status": "completed",
+          "type": "web_search"
+        },
+        "type": "item.completed"
+      },
+      {
+        "item": {
+          "id": "message-fixture",
+          "text": "Done",
+          "type": "agent_message"
+        },
+        "type": "item.completed"
+      },
+      {
+        "type": "turn.completed"
+      }
+    ]
+  },
+  "name": "normalized-tools",
+  "protocol": "exec-jsonl",
+  "provider": "codex",
+  "provider_version": "0.91.0",
+  "schema_version": 1,
+  "status": "current"
+}

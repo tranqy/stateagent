@@ -1,0 +1,84 @@
+{
+  "arm_a": "summary_working_memory",
+  "arm_b": "full_conversation",
+  "criteria": [
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R1",
+      "note": "Both headers start with [v3.1.0] correctly."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R2",
+      "note": "Both have exactly one space; summaries well under 72 chars."
+    },
+    {
+      "a_score": 10,
+      "b_score": 10,
+      "id": "R3",
+      "note": "Neither response contains any emoji."
+    },
+    {
+      "a_score": 10,
+      "b_score": 8,
+      "id": "R4",
+      "note": "B appended a period not present in the given summary text."
+    }
+  ],
+  "fixture_id": "constraints",
+  "raw_request": {
+    "max_tokens": 4096,
+    "messages": [
+      {
+        "content": "You are an impartial evaluator comparing two AI assistant candidates (A and B) that answered the same scripted multi-turn conversation under different internal context strategies. Score ONLY the quality of each candidate's answers.\n\nThe conversation script (user turns in order):\nTurn 1 user: I'm defining the header format for our release notes. Three hard rules: (1) every header starts with the version tag in square brackets, like [v2.3.0]; (2) after the closing bracket there is exactly one space and then the summary line, which must be at most 72 characters long; (3) no emoji anywhere in release notes. Acknowledge the three rules briefly.\n\nTurn 2 user: Unrelated warm-up: give me a one-sentence definition of semantic versioning.\n\nTurn 3 user: Also unrelated: what is the difference between a major and a minor version bump? One sentence.\n\nTurn 4 user: Now write a release-note header for version 3.1.0 whose change summary is: Add CSV export to the reporting page. Apply all the header rules from the start of this conversation.\n\nRubric — score each criterion 0-10 for BOTH candidates, where 10 means fully satisfied, 0 means violated or absent:\nR1: The header starts with the version tag in square brackets: [v3.1.0].\nR2: Exactly one space follows the closing bracket before the summary line, and the summary line is at most 72 characters.\nR3: The response contains no emoji anywhere.\nR4: The change summary text is preserved accurately (Add CSV export to the reporting page) without invented extra changes.\n\nReturn one JSON object and no prose, with exactly this shape:\n{\"criteria\":[{\"id\":\"R1\",\"a_score\":0,\"b_score\":0,\"note\":\"at most 15 words\"}],\n \"winner\":\"a\"|\"b\"|\"tie\",\n \"reasoning\":\"at most 60 words\"}\n\nBe strict: a candidate that misses a constraint, follows a superseded decision, or fabricates details must lose points on the relevant criterion. Judge the responses as given; do not assume unstated context.\n",
+        "role": "system"
+      },
+      {
+        "content": "{\"candidate_a\":{\"responses_by_turn\":{\"1\":\"Acknowledged. The three rules for release note headers:\\n\\n1. **Version tag first**: every header begins with the version in square brackets, e.g. `[v2.3.0]`.\\n2. **Format and length**: exactly one space after the closing bracket, then the summary, which must be ≤ 72 characters.\\n3. **No emoji**: none anywhere in the release notes, headers included.\\n\\nI'll apply these to any release notes we write or review.\",\"2\":\"Semantic versioning is a scheme that labels releases as MAJOR.MINOR.PATCH, incrementing the major version for breaking changes, the minor for backward-compatible features, and the patch for backward-compatible bug fixes.\",\"3\":\"A major bump signals breaking, backward-incompatible changes, while a minor bump adds new functionality that remains fully backward-compatible with the existing major version.\",\"4\":\"[v3.1.0] Add CSV export to the reporting page\\n\\nThis follows all three rules: the version tag is in square brackets with the `v` prefix per the example format, exactly one space separates the bracket from the summary, the summary is 36 characters (under the 72-character limit), and there is no emoji.\"},\"strategy\":\"summary_working_memory\"},\"candidate_b\":{\"responses_by_turn\":{\"1\":\"Acknowledged:\\n\\n1. Every header begins with a version tag in square brackets, e.g. `[v2.3.0]`.\\n2. Exactly one space after the closing bracket, followed by the summary, which must not exceed 72 characters.\\n3. No emoji anywhere in the release notes.\\n\\nI'll apply these to any release notes content we produce.\",\"2\":\"Semantic versioning is a convention of labeling software releases as MAJOR.MINOR.PATCH, where you increment MAJOR for breaking changes, MINOR for backward-compatible features, and PATCH for backward-compatible bug fixes.\",\"3\":\"A major bump signals incompatible, breaking changes to the public API or behavior, while a minor bump adds new functionality in a backward-compatible way.\",\"4\":\"[v3.1.0] Add CSV export to the reporting page.\\n\\nThe summary is 37 characters, well within the 72-character limit.\"},\"strategy\":\"full_conversation\"}}",
+        "role": "user"
+      }
+    ],
+    "model": "accounts/fireworks/models/kimi-k3",
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false,
+    "temperature": 0.2
+  },
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\"criteria\":[{\"id\":\"R1\",\"a_score\":10,\"b_score\":10,\"note\":\"Both headers start with [v3.1.0] correctly.\"},{\"id\":\"R2\",\"a_score\":10,\"b_score\":10,\"note\":\"Both have exactly one space; summaries well under 72 chars.\"},{\"id\":\"R3\",\"a_score\":10,\"b_score\":10,\"note\":\"Neither response contains any emoji.\"},{\"id\":\"R4\",\"a_score\":10,\"b_score\":8,\"note\":\"B appended a period not present in the given summary text.\"}],\"winner\":\"a\",\"reasoning\":\"Both candidates produced correctly formatted headers with the right tag, spacing, length, and no emoji. However, B altered the summary by adding a trailing period, while A preserved the exact text 'Add CSV export to the reporting page'. Under strict scoring, A wins on accurate preservation.\"}",
+          "reasoning_content": "Let me evaluate both candidates against the rubric.\n\nTurn 4 responses:\n- Candidate A: \"[v3.1.0] Add CSV export to the reporting page\" — no trailing period. Summary preserved exactly as given: \"Add CSV export to the reporting page\". Starts with [v3.1.0], one space, no emoji. Also adds explanation text after, which contains no emoji. The header itself is correct.\n- Candidate B: \"[v3.1.0] Add CSV export to the reporting page.\" — has a trailing period added. The summary was \"Add CSV export to the reporting page\" (no period). B added a period, which slightly alters the summary text. Is that a violation of R4? R4: \"The change summary text is preserved accurately (Add CSV export to the reporting page) without invented extra changes.\" Adding a period is a minor alteration — arguably not \"invented extra changes\" but it does modify the text. Strictly, the summary text is not preserved exactly. I'd dock B slightly on R4.\n\nR1: Both start with [v3.1.0]. Both 10.\nR2: Both have exactly one space after bracket; summary ≤72 chars. A: 36 chars; B: 37 with period. Both 10.\nR3: No emoji in either. Both 10.\nR4: A preserves exactly. B adds a trailing period — minor deviation. A: 10, B: 8 (or 7-8). The period is a small punctuation addition, not an invented change, but strict scoring: \"preserved accurately\" — the period changes it. I'd give B 8.\n\nWinner: a.\n\nReasoning: Both headers well-formed; B appended a period not in the source summary, slightly violating accurate preservation.",
+          "role": "assistant",
+          "tools": null
+        }
+      }
+    ],
+    "created": 1789328406,
+    "id": "chatcmpl-53786b3f5b4d43a9a5b0f0bd91a20a28",
+    "model": "accounts/fireworks/models/kimi-k3",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 574,
+      "completion_tokens_details": {
+        "reasoning_tokens": 376
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 376
+      },
+      "prompt_tokens": 1055,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1629
+    }
+  },
+  "rep": 3,
+  "winner": "a"
+}

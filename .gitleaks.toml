@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public development and test secret_key_base values; production reads SECRET_KEY_BASE"
+regexTarget = "secret"
+regexes = [
+  '''^kDJt5mk\+Td1GmyKn2q2jRTSODCo\+0bAs3fbKgbuPd75L/qO9xWB30iyoKV1JSgEk$''',
+  '''^kHlk\+9SKElr4BtKCcDMOjstuwkQE9cmLo0I/H4XAxFv\+Xgkgbgl6gv5vW/kp0mYb$''',
+]

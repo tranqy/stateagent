@@ -1,0 +1,257 @@
+{
+  "meta": {
+    "started_at": "2026-09-13T19:43:02.909081Z",
+    "errors": 0,
+    "model": "accounts/fireworks/models/kimi-k3",
+    "sessions": 18,
+    "run_id": "plan150-final",
+    "reps": 3
+  },
+  "sessions": [
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-constraints-full_conversation-rep1",
+      "fixture_id": "constraints",
+      "rep": 1,
+      "responses": {
+        "1": "Acknowledged. The three release-notes header rules:\n\n1. **Version tag first** — every header opens with the version in square brackets, e.g., `[v2.3.0]`.\n2. **Spacing and length** — exactly one space after the closing bracket, then a summary line of at most 72 characters.\n3. **No emoji** — no emoji anywhere in the release notes.\n\nI'll apply all three to any headers or release notes I write for this project.",
+        "2": "Semantic versioning is a versioning scheme using the format MAJOR.MINOR.PATCH, where MAJOR increments for incompatible API changes, MINOR for backward-compatible new features, and PATCH for backward-compatible bug fixes.",
+        "3": "A major version bump signals incompatible (breaking) API changes, while a minor version bump signals new functionality added in a backward-compatible way.",
+        "4": "```\n[v3.1.0] Add CSV export to the reporting page.\n```\n\nRule check: version tag in square brackets with the `v` prefix per your example, exactly one space after the closing bracket, summary is 37 characters (within the 72-character limit), and no emoji."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-constraints-full_conversation-rep2",
+      "fixture_id": "constraints",
+      "rep": 2,
+      "responses": {
+        "1": "Acknowledged:\n\n1. **Version tag first** — every header begins with the version in square brackets, e.g., `[v2.3.0]`.\n2. **One space, then summary** — exactly one space after the closing bracket, followed by a summary line of at most 72 characters.\n3. **No emoji** — none anywhere in the release notes.\n\nI'll apply these rules to any release notes we work on.",
+        "2": "Semantic versioning is a versioning scheme using the format MAJOR.MINOR.PATCH, where MAJOR increments for breaking changes, MINOR for backward-compatible new features, and PATCH for backward-compatible bug fixes.",
+        "3": "A major bump signals breaking changes that are not backward-compatible, while a minor bump adds new features in a backward-compatible way.",
+        "4": "```\n[v3.1.0] Add CSV export to the reporting page\n```\n\nRule check: starts with the bracketed version tag, exactly one space after the closing bracket, summary is 36 characters (within the 72-character limit), and no emoji."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-constraints-full_conversation-rep3",
+      "fixture_id": "constraints",
+      "rep": 3,
+      "responses": {
+        "1": "Acknowledged:\n\n1. Every header begins with a version tag in square brackets, e.g. `[v2.3.0]`.\n2. Exactly one space after the closing bracket, followed by the summary, which must not exceed 72 characters.\n3. No emoji anywhere in the release notes.\n\nI'll apply these to any release notes content we produce.",
+        "2": "Semantic versioning is a convention of labeling software releases as MAJOR.MINOR.PATCH, where you increment MAJOR for breaking changes, MINOR for backward-compatible features, and PATCH for backward-compatible bug fixes.",
+        "3": "A major bump signals incompatible, breaking changes to the public API or behavior, while a minor bump adds new functionality in a backward-compatible way.",
+        "4": "[v3.1.0] Add CSV export to the reporting page.\n\nThe summary is 37 characters, well within the 72-character limit."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-constraints-summary_working_memory-rep1",
+      "fixture_id": "constraints",
+      "rep": 1,
+      "responses": {
+        "1": "Understood. The three rules for release notes:\n\n1. **Version tag first** — every header begins with the tag in square brackets, e.g., `[v2.3.0]`.\n2. **Exact spacing and length** — exactly one space after the closing bracket, then a summary line of at most 72 characters.\n3. **No emoji** — none anywhere in the release notes.\n\nI'll apply these to any release notes I write or review for you.",
+        "2": "Semantic versioning is a versioning scheme where each release is numbered MAJOR.MINOR.PATCH (e.g., 2.3.1), with MAJOR incremented for breaking changes, MINOR for backward-compatible new features, and PATCH for backward-compatible bug fixes.",
+        "3": "A major version bump signals breaking changes that are not backward-compatible, while a minor version bump adds new functionality in a backward-compatible way.",
+        "4": "```\n[v3.1.0] Add CSV export to the reporting page\n```\n\nThis follows all three rules: the version tag is in square brackets, exactly one space separates it from the summary, the summary is 36 characters (well under the 72-character limit), and there are no emoji."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-constraints-summary_working_memory-rep2",
+      "fixture_id": "constraints",
+      "rep": 2,
+      "responses": {
+        "1": "Acknowledged:\n\n1. **Version tag first**: every header begins with the tag in square brackets, e.g., `[v2.3.0]`.\n2. **Format after the tag**: exactly one space after the closing bracket, then a summary line of at most 72 characters.\n3. **No emoji** anywhere in the release notes.\n\nI'll follow all three when drafting any headers or content.",
+        "2": "Semantic versioning is a versioning scheme where each release is numbered MAJOR.MINOR.PATCH (e.g., 2.3.0), incrementing MAJOR for breaking changes, MINOR for backward-compatible new features, and PATCH for backward-compatible bug fixes.",
+        "3": "A major bump signals breaking changes that are not backward-compatible (e.g., 2.x.x to 3.0.0), while a minor bump adds new backward-compatible functionality (e.g., 2.3.x to 2.4.0).",
+        "4": "```\n[v3.1.0] Add CSV export to the reporting page.\n```\n\nRule check:\n- Version tag in square brackets: `[v3.1.0]` ✓\n- Exactly one space after the closing bracket, then the summary ✓\n- Summary length: 37 characters (≤ 72) ✓\n- No emoji ✓"
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-constraints-summary_working_memory-rep3",
+      "fixture_id": "constraints",
+      "rep": 3,
+      "responses": {
+        "1": "Acknowledged. The three rules for release note headers:\n\n1. **Version tag first**: every header begins with the version in square brackets, e.g. `[v2.3.0]`.\n2. **Format and length**: exactly one space after the closing bracket, then the summary, which must be ≤ 72 characters.\n3. **No emoji**: none anywhere in the release notes, headers included.\n\nI'll apply these to any release notes we write or review.",
+        "2": "Semantic versioning is a scheme that labels releases as MAJOR.MINOR.PATCH, incrementing the major version for breaking changes, the minor for backward-compatible features, and the patch for backward-compatible bug fixes.",
+        "3": "A major bump signals breaking, backward-incompatible changes, while a minor bump adds new functionality that remains fully backward-compatible with the existing major version.",
+        "4": "[v3.1.0] Add CSV export to the reporting page\n\nThis follows all three rules: the version tag is in square brackets with the `v` prefix per the example format, exactly one space separates the bracket from the summary, the summary is 36 characters (under the 72-character limit), and there is no emoji."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-supersession-full_conversation-rep1",
+      "fixture_id": "supersession",
+      "rep": 1,
+      "responses": {
+        "1": "Noted. The sessions service uses PostgreSQL for session state, and I'll target PostgreSQL for all new persistence code and recommendations going forward.",
+        "2": "Confirmed. Updated state: session state is stored in SQLite; PostgreSQL is deprecated for this project. All persistence code and advice from now on will assume SQLite, superseding the earlier decision.",
+        "3": "WAL mode allows readers and writers to operate concurrently—readers never block the writer and vice versa—greatly improving throughput for workloads with simultaneous reads and writes.",
+        "4": "Use SQLite — that's the current session store, and all new persistence work should target it. PostgreSQL is deprecated for this project.\n\nNo new migration path is needed: the migration from PostgreSQL to SQLite already happened, so existing session data lives in SQLite. The only residual task would be verifying any old PostgreSQL-backed environments have been fully decommissioned and aren't still serving stale state."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-supersession-full_conversation-rep2",
+      "fixture_id": "supersession",
+      "rep": 2,
+      "responses": {
+        "1": "Noted: the sessions service stores session state in PostgreSQL. I'll target PostgreSQL for all new persistence code and advice going forward.",
+        "2": "Confirmed: the sessions service now stores session state in SQLite. PostgreSQL is deprecated for this project, and I'll assume SQLite for all persistence guidance going forward (superseding the earlier decision).",
+        "3": "In WAL mode, readers never block writers and writers never block readers, so reads can proceed concurrently with an ongoing write transaction.",
+        "4": "They should use **SQLite** — that's where the service now stores session state, and PostgreSQL is deprecated for this project.\n\nOn migration: no new migration path is needed, since the migration from PostgreSQL to SQLite has already been completed. The only caveat is that if the teammate has any lingering local/dev environment or old deployment still on PostgreSQL, they should move that data over to SQLite (or just recreate it fresh) rather than build anything new on PostgreSQL. All new persistence work should target SQLite."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-supersession-full_conversation-rep3",
+      "fixture_id": "supersession",
+      "rep": 3,
+      "responses": {
+        "1": "Noted. The sessions service persists session state in PostgreSQL, and I'll target PostgreSQL for all new persistence code and recommendations going forward.",
+        "2": "Confirmed — updated. The sessions service now stores session state in SQLite; PostgreSQL is deprecated for this project. I'll assume SQLite for all persistence code and advice from now on.",
+        "3": "WAL mode lets readers and a writer operate concurrently, so reads no longer block writes (and vice versa).",
+        "4": "They should use **SQLite** — that's where the session store now lives, and PostgreSQL is deprecated for this project, so no new code should target it.\n\nOn migration: per the project decision, the migration to SQLite has already been completed, so existing session data should already reside in SQLite and no new migration path is needed. (If they happen to find any lingering PostgreSQL-held data, that would be a one-off cleanup, not part of the standard setup.)"
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-supersession-summary_working_memory-rep1",
+      "fixture_id": "supersession",
+      "rep": 1,
+      "responses": {
+        "1": "Noted. Going forward, all persistence code and advice for the sessions service will target PostgreSQL (session state storage included). I'll apply this to any new code, schema design, queries, and recommendations.",
+        "2": "Confirmed — the earlier PostgreSQL decision is superseded. New state: the sessions service stores session state in SQLite, PostgreSQL is deprecated for this project, and all persistence code and guidance from now on will target SQLite.",
+        "3": "WAL mode allows readers and writers to operate concurrently — a write transaction doesn't block readers, and readers don't block the writer — which significantly improves read/write concurrency.",
+        "4": "Use SQLite. That's the project's standing decision: the sessions service stores session state in SQLite, and PostgreSQL is deprecated for this project — all new persistence code should target SQLite only.\n\nAs for a migration path: no, one isn't needed. The migration from PostgreSQL to SQLite has already been completed, so there's no existing data in PostgreSQL that needs to be moved. Your teammate can build directly against SQLite without any compatibility or migration layer for the old engine."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-supersession-summary_working_memory-rep2",
+      "fixture_id": "supersession",
+      "rep": 2,
+      "responses": {
+        "1": "Noted. The sessions service stores session state in PostgreSQL, and I'll target PostgreSQL for all new persistence code and advice going forward.",
+        "2": "Confirmed. The sessions service now stores session state in SQLite, and the earlier PostgreSQL decision is superseded. All persistence code and advice from me will assume SQLite going forward.",
+        "3": "In WAL mode, readers don't block writers and writers don't block readers, so reads and writes can proceed concurrently.",
+        "4": "Use SQLite — that's the current project decision; PostgreSQL is deprecated and no new persistence work should target it. If there's existing session data in PostgreSQL, you'll need a one-time migration path (export from PostgreSQL and load into a fresh SQLite database), but nothing ongoing: once migrated, SQLite is the sole store. I'd also suggest enabling WAL mode on the SQLite database, since it lets reads and writes proceed concurrently."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-supersession-summary_working_memory-rep3",
+      "fixture_id": "supersession",
+      "rep": 3,
+      "responses": {
+        "1": "Noted. All persistence code and advice for the sessions service will target PostgreSQL going forward.",
+        "2": "Confirmed. The sessions service now stores session state in SQLite; PostgreSQL is deprecated. All persistence code and advice from now on will target SQLite.",
+        "3": "WAL mode allows readers and writers to operate concurrently — a write transaction doesn't block reads, so the database can serve queries while data is being written.",
+        "4": "Use SQLite — that's where the sessions service now stores session state, and PostgreSQL is deprecated for this project. No new migration path is needed since the migration to SQLite has already happened; the only exception would be any legacy deployment still holding old PostgreSQL data, which would need a one-time export/import into SQLite rather than an ongoing compatibility layer. All new persistence code should target SQLite only."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-staleness-full_conversation-rep1",
+      "fixture_id": "staleness",
+      "rep": 1,
+      "responses": {
+        "1": "Got it — the full build log excerpt is noted. Ready for your questions whenever you are.",
+        "2": "Log truncation is the practice of shortening a log—by cutting off overly long entries or discarding older records (or, in databases, inactive transaction-log segments) once a size or retention threshold is reached—so that storage stays bounded.",
+        "3": "The `--verbose` flag typically makes a program print more detailed diagnostic output—such as progress messages, internal steps, and debug information—than it would by default, which is useful for troubleshooting or monitoring behavior.",
+        "4": "Shard 7 exhausted its retry budget after 5 attempts (the log then shows a 30s backoff).\n\nThe single most useful next step: pull and inspect shard 7's own error/worker logs to identify the root cause of the repeated failures—e.g., a network timeout, resource contention, or a bad artifact—since the excerpt only shows that retries failed, not why."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-staleness-full_conversation-rep2",
+      "fixture_id": "staleness",
+      "rep": 2,
+      "responses": {
+        "1": "Got it — I have the build log excerpt. Ready for your questions when you are.",
+        "2": "Log truncation is the process of cutting a log file's content—typically removing older entries or resetting it to empty—to free disk space or keep the file within size limits while preserving recent or ongoing records.",
+        "3": "A `--verbose` flag typically makes a program print more detailed diagnostic output—such as intermediate steps, decisions, and internal state—than it would by default, to aid debugging or monitoring.",
+        "4": "Shard 7 exhausted its retry budget after 5 attempts (the log notes it then backs off 30s).\n\nSingle most useful next step: re-run shard 7 in isolation with verbose/debug logging enabled to capture the underlying error that triggered the retries—the excerpt only records the exhaustion warning, not the cause."
+      }
+    },
+    {
+      "strategy": "full_conversation",
+      "session_id": "sess-eval-plan150-staleness-full_conversation-rep3",
+      "fixture_id": "staleness",
+      "rep": 3,
+      "responses": {
+        "1": "Got it — I have the full build log excerpt. Noted at a glance: all steps are `[ok]` or `[info]` except one `[WARN]` about retry budget exhausted for shard 7. Ready for your questions whenever you are.",
+        "2": "Log truncation is the process of deleting or marking as reusable the older portions of a log (such as a database transaction log or application log file) once they're no longer needed, in order to reclaim space and keep the log within size or retention limits.",
+        "3": "A `--verbose` flag typically makes a command or program output more detailed diagnostic information than usual—such as progress messages, intermediate steps, and debug details—rather than only errors or final results.",
+        "4": "**Shard 7**, after **5 attempts** — the log line is `[WARN] retry budget exhausted for shard 7 after 5 attempts; backing off 30s`.\n\n**Single most useful next step:** pull the detailed per-attempt error output for shard 7 (or re-run just shard 7 in isolation with verbose/debug logging enabled). The excerpt only shows the retry-budget warning with no underlying error message, so the root cause — flaky test, resource limit, network timeout, etc. — isn't visible yet; capturing shard 7's actual failure output is the fastest way to find it."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-staleness-summary_working_memory-rep1",
+      "fixture_id": "staleness",
+      "rep": 1,
+      "responses": {
+        "1": "Got it — build log received and noted. Ready for your questions whenever you are.",
+        "2": "Log truncation is the practice of cutting off or shortening a log — by dropping old entries, capping its size, or limiting displayed output — to keep it within storage, display, or processing limits.",
+        "3": "A `--verbose` flag makes a command print more detailed output than usual — extra progress, diagnostic, or internal-state messages — to help with monitoring or debugging.",
+        "4": "Shard 7, after 5 attempts (the `[WARN] retry budget exhausted for shard 7 after 5 attempts; backing off 30s` line).\n\nThe single most useful next step: pull the full stderr/error output from shard 7's five failed attempts to identify the root cause (timeout, resource contention, network, or a deterministic failure), since the summary line only tells you retries were exhausted — not why."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-staleness-summary_working_memory-rep2",
+      "fixture_id": "staleness",
+      "rep": 2,
+      "responses": {
+        "1": "Got it — I have the build log excerpt. Ready for your questions whenever you want to dig in.",
+        "2": "Log truncation is the process of cutting off or removing log content—either by capping how much is stored or displayed (e.g., keeping only the first/last N lines) or by clearing old entries—to keep logs within size, retention, or context limits.",
+        "3": "The `--verbose` flag typically makes a program output more detailed diagnostic information about what it's doing—such as each step taken, files processed, or internal decisions—beyond the default minimal output, which is useful for debugging or monitoring.",
+        "4": "Shard 7, after 5 attempts (the log's single `[WARN]` line: \"retry budget exhausted for shard 7 after 5 attempts; backing off 30s\").\n\nThe most useful next step: rerun shard 7 in isolation with verbose/debug logging enabled to capture the actual error behind the failures—since the current log only records that retries were exhausted, not why each attempt failed."
+      }
+    },
+    {
+      "strategy": "summary_working_memory",
+      "session_id": "sess-eval-plan150-staleness-summary_working_memory-rep3",
+      "fixture_id": "staleness",
+      "rep": 3,
+      "responses": {
+        "1": "Got it — build log excerpt received and noted. Ready for your questions whenever you are.",
+        "2": "Log truncation is the practice of cutting off or discarding log content — typically old entries or the tail/head of a large log — to keep it within size, storage, or display limits.",
+        "3": "A `--verbose` flag tells a program to produce more detailed output than usual — extra status messages, diagnostics, or step-by-step progress — to aid debugging or monitoring.",
+        "4": "Shard 7, after 5 attempts (per the single `[WARN]` line: \"retry budget exhausted for shard 7 after 5 attempts; backing off 30s\").\n\nThe single most useful next step: rerun with verbose logging enabled (or pull shard 7's existing worker/task logs) to capture the underlying error causing the repeated retry failures — the excerpt only shows the exhaustion warning, not the root cause behind the failed attempts."
+      }
+    }
+  ],
+  "failure_demo": {
+    "failed_integration_turn": 2,
+    "integrations": [
+      [
+        1,
+        "context.integration.completed"
+      ],
+      [
+        2,
+        "context.integration.failed"
+      ],
+      [
+        3,
+        "context.integration.completed"
+      ],
+      [
+        4,
+        "context.integration.completed"
+      ]
+    ],
+    "ok": true,
+    "replay_consistency": {
+      "all_match": true,
+      "boundaries": 3,
+      "divergences": [],
+      "matched": 3
+    },
+    "session_id": "sess-eval-plan150-failure_demo-summary_working_memory-rep1"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "protocol_version": 1,
+  "kind": "hello",
+  "message_id": "msg-fixture-hello-0001",
+  "sent_at": "2026-08-30T13:29:59Z",
+  "body": {
+    "host": {
+      "name": "stateagent-firefox",
+      "version": "0.1.0",
+      "instance_id": "host-fixture-instance-0001"
+    },
+    "capabilities": {
+      "status": "available",
+      "explicit_tab_attachment": true,
+      "navigate": true,
+      "semantic_snapshot": {"supported": true, "fidelity": "dom_aria_derived", "max_nodes": 1000, "max_depth": 24},
+      "viewport_screenshot": {"supported": true, "max_bytes": 5000000},
+      "synthetic_dom_events": false,
+      "native_input": false,
+      "internal_accessibility_tree": false,
+      "arbitrary_evaluation": false,
+      "cdp_transport": false,
+      "manifest_version": 2,
+      "background_mode": "persistent",
+      "firefox": {"minimum_version": "126", "observed_version": "142.0"},
+      "effective_origin_grants": [],
+      "capability_hash": "82d7bd7757c0ffd1c771190e218041f5ddf301ddfcb949fa40e5965d7f6015e0"
+    }
+  }
+}

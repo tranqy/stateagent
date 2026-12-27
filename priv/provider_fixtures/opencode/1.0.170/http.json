@@ -1,0 +1,32 @@
+{
+  "data": {
+    "status": "available",
+    "wire": {
+      "create_response": {
+        "id": "session-fixture"
+      },
+      "prompt_response": {
+        "info": {
+          "finish": "stop",
+          "role": "assistant",
+          "tokens": {
+            "input": 3,
+            "output": 2
+          }
+        },
+        "parts": [
+          {
+            "text": "Hello world",
+            "type": "text"
+          }
+        ]
+      }
+    }
+  },
+  "name": "successful-turn",
+  "protocol": "server-http",
+  "provider": "opencode",
+  "provider_version": "1.0.170",
+  "schema_version": 1,
+  "status": "current"
+}
